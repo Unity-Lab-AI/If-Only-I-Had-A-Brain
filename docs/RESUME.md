@@ -284,6 +284,42 @@
 >             exceeds it at these counts
 > ```
 >
+> ```
+>   ⛔⛔⛔ THE HEADLINE OF THE MONITORING PERIOD: she passed FIVE CELLS while
+>   CAPABILITY her measured letter production fell to ZERO and stayed there. Her
+>   WENT DOWN  own emission-capability probe, once per gate:
+>               gate 1 ela      recognizedLetters=2/5  maxEmissionLen=1  37,491ms
+>               gate 2 math     recognizedLetters=0/5  maxEmissionLen=1  52,529ms
+>               gate 3 science  recognizedLetters=0/5  maxEmissionLen=1  46,688ms
+>               gate 4 social   recognizedLetters=0/5  maxEmissionLen=1  36,118ms
+>               gate 5 art      recognizedLetters=0/5  maxEmissionLen=1  30,578ms
+>             canTalkAtAll=false at all five. TALK 0/10 at all five (50 distinct
+>             words). ⭐ Beside the advisory-gate rule this is the whole picture:
+>             the walk advances on CONTENT COMPLETION, so cells passed is not a
+>             capability measure -- here it moved OPPOSITE to capability.
+>   ⚠ CAVEAT  gate 1's two hits were a->a and e->e with b->z, c->v, d->e wrong.
+>             If those were chance from a degenerate emitter, production has been
+>             0/5 from the start and never regressed. Settles by re-running the
+>             five-cue probe repeatedly at one checkpoint and seeing whether hits
+>             recur on the SAME letters. Not done, no code changed
+>   ⛔ MINE    a counter of mine was wrong for ~15 passes: "gates completed"
+>             12/24/36/48/60/65 was matching READINESS CUE lines (cue 1/5 x12,
+>             cue 2/5 x12, ...), twelve per gate -- ~13x inflated, measuring
+>             probe cues not gates. Honest count: GateVerdict = 5, one per cell.
+>             The tell was arithmetic -- it moved by exactly 12 five times
+>             running and then by 5
+>   ⛔ DEFECT  every chat request for a picture returns "(no image engine is
+>             wired in this build)" in her REPLY channel, and the string is
+>             FALSE: her renderer answers HTTP 200 on 127.0.0.1:5124 (the exact
+>             ENGINE_URL the mixin declares), her log says "has her renderer",
+>             and 1,295 OwnArt lines show her drawing. The guard at
+>             brain-server.js:15517 is a METHOD-EXISTENCE test wearing an
+>             engine-health message; the method IS on the prototype (12-member
+>             ImageEngineMixin, attached at :11319), so `this` at that call site
+>             is not the ServerBrain instance. One line settles it: log
+>             this?.constructor?.name there. NOT made
+> ```
+>
 > **Pick up here:** the gate-probe experiment, named exactly — ask the live donor for the same bound matrix **both ways in one instrument** (`gpuSparsePropagate` standalone vs `gpuSparsePropagateBound`), and route the probe through `gpuSparsePropagateAuto` only if the bound form answers. Do it when she is not mid-walk. Then the gate-probe verdict (**0 of 8 so far, every sample taken with no live proxy**, so `DREAM_PROBE_ACK_MS` stays untouched until a window on a 17/17 boot). Then her first **cell** pass, which is the single key to the whole remaining speech read list. Everything else on `FIRSTSTART.1` is built and waiting on her.
 
 > ## ⭐ 2026-11-28 — THE BOARD IS CLOSED AND TEMPLATED, AND SHE IS BEING STARTED

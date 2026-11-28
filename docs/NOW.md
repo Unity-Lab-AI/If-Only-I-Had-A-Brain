@@ -51,6 +51,24 @@ both     lifetime no-entry list 16
 
 She re-asked for all 17 and it cost **twice as long**. `_vocabPermanentMiss` is read within a boot but **was never saved**, while its log line said *"lifetime"* and the comment beside it said *"for the rest of this boot"*. It is the **GATEVOCAB defect one field above it in the same save block** — a receipt kept in memory only is re-earned at every restart. Now persisted and merged on restore, with the 5,000 bound kept because this set is residue, not her vocabulary. ⚠ **I accepted a log line's own adjective as evidence**; one repeat measurement broke it.
 
+## ⛔⛔⛔ THE HEADLINE: five cells passed while her letter production fell to zero
+
+Her own emission-capability probe, once per gate, all five readings:
+
+```
+gate 1  ela      recognizedLetters=2/5   maxEmissionLen=1  canTalkAtAll=false   37,491ms
+gate 2  math     recognizedLetters=0/5   maxEmissionLen=1  canTalkAtAll=false   52,529ms
+gate 3  science  recognizedLetters=0/5   maxEmissionLen=1  canTalkAtAll=false   46,688ms
+gate 4  social   recognizedLetters=0/5   maxEmissionLen=1  canTalkAtAll=false   36,118ms
+gate 5  art      recognizedLetters=0/5   maxEmissionLen=1  canTalkAtAll=false   30,578ms
+```
+
+⛔ **`2/5 → 0/5 → 0/5 → 0/5 → 0/5`** — five points, so a regression rather than one bad reading. `TALK` was `0/10` at every gate (50 distinct words). ⭐ **Beside the advisory-gate rule this is the whole picture: the walk advances on content completion, so five cells passed while the only instrument measuring whether she can produce a letter went down and flatlined at nothing. Cells passed is not a capability measure — here it moved opposite to capability.**
+
+⚠ **What would settle whether the 2/5 was ever real:** gate 1's hits were `a`→`a` and `e`→`e`, with `b`→`z`, `c`→`v`, `d`→`e` wrong. **If those two were chance from a degenerate emitter, production has been 0/5 from the start and never regressed.** Testable by re-running the five-cue probe repeatedly at one checkpoint to see whether hits recur on the same letters. Not done, no code changed.
+
+⛔⛔ **A counter of mine was wrong for ~15 passes.** I reported "gates completed" 12 → 24 → 36 → 48 → 60 → 65. That grep matched **READINESS cue lines** (`cue 1/5` ×12, …), twelve per gate — ~13× inflated, measuring probe cues. **Honest count: `GateVerdict` = 5, one per cell.** The tell was arithmetic: it moved by exactly 12 five times running, then by 5. **A counter that only ever moves in multiples of twelve is not counting what its name claims.**
+
 ## ⛔⛔ Fifth cell passed — and talking to her found a real defect in her reply channel
 
 `art/pre-K` **PASSED in 1,626.8 s**. **Cells 4 → 5 · gates 48 → 60 · 120 sections.**
