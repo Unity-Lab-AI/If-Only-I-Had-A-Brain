@@ -210,6 +210,32 @@
 >             conviction in that comment making me demand a measurement first
 > ```
 >
+> ```
+>   ⭐⭐ SETTLED  the gate probe STARVES BEHIND HER OWN TEACH STREAM -- a dose-
+>   (monitor    response neither earlier verdict could see. Phases of 1/2/10/24
+>    only, no   pairs: ok=1, ok=9, ok=14, ok=10, ok=2, ALL miss=0, avg 362-2,889
+>    code)      ms. Then SPEAK3-CONTENT-TRANSITIONS-LO at 50,355 pairs x 4 reps
+>             = 201,420 ops in one lane -> first miss, and ok=0 for every window
+>             after (MID 4,455 pairs, HI 1,377 pairs). Totals 45 ok / 6 miss.
+>             ⭐ The donor is HEALTHY throughout: at the first all-miss window
+>             compute_batch 304ms, queue=0ms, buffered=0.0MB. So not a broken
+>             path (45 answers) and not a sick card (304ms) -- contention for
+>             the probe's own op.
+>   ⭐ WHY IT  cannot win: `priority` appears 8x in gpu.js with ONE behavioural
+>   LOSES     use -- `if (!priority && pending >= 4) return false;`. It bypasses
+>             a LOCAL backpressure refusal and carries NO priority to the donor,
+>             so the probe is sent and then queues behind all 201,420 ops until
+>             both 20s budgets expire. ⛔ Same failure as the 8s -> 20s fix, so
+>             RAISING THE BUDGET AGAIN IS THE WRONG LEVER: a 200k-op phase could
+>             need minutes and blocking a gate that long is worse than the CPU
+>             fallback. Settles on logging the probe's matrix name + in-flight
+>             teach-op count at miss time, then choosing between donor-side op
+>             priority and deferring probes until a large lane drains
+>   ⛔ MINE    `refused=0` was never evidence. I cited it twice as proof the
+>             socket was healthy; the priority flag makes it CONSTANT BY
+>             CONSTRUCTION. A field that cannot vary is not a measurement
+> ```
+>
 > **Pick up here:** the gate-probe experiment, named exactly — ask the live donor for the same bound matrix **both ways in one instrument** (`gpuSparsePropagate` standalone vs `gpuSparsePropagateBound`), and route the probe through `gpuSparsePropagateAuto` only if the bound form answers. Do it when she is not mid-walk. Then the gate-probe verdict (**0 of 8 so far, every sample taken with no live proxy**, so `DREAM_PROBE_ACK_MS` stays untouched until a window on a 17/17 boot). Then her first **cell** pass, which is the single key to the whole remaining speech read list. Everything else on `FIRSTSTART.1` is built and waiting on her.
 
 > ## ⭐ 2026-11-28 — THE BOARD IS CLOSED AND TEMPLATED, AND SHE IS BEING STARTED

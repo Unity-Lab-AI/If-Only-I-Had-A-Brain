@@ -64,6 +64,21 @@ AFTER  (this boot)   1922ms ( 4.2%) _topKEmbedding
 
 **8,300 ms → 1,922 ms in a live teach window (4.3×)**, windows genuinely inside teaching (34.1 % / 45.2 % idle vs the 85.2 % idle window that proved nothing). ⚠ I predicted **~779 ms** from the per-call ratio and got **1,922 ms** — wrong by ~2.5×. The per-call speedup was real; projecting a window total from it was not. **The in-window figure is the headline, not the ratio.**
 
+**②b SETTLED: the gate probe starves behind her own teach stream.** Monitoring only, no code changed.
+
+```
+phases of 1-24 pairs                 ok=1 · ok=9 · ok=14 · ok=10 · ok=2   all miss=0
+SPEAK3-CONTENT-TRANSITIONS-LO  50,355 pairs  →  ok=9 miss=1   ← first miss
+SPEAK3-CONTENT-TRANSITIONS-MID  4,455 pairs  →  ok=0 miss=1  x3
+SPEAK3-CONTENT-TRANSITIONS-HI   1,377 pairs  →  ok=0 miss=1  x2
+                                                 total 45 ok / 6 miss
+at the first all-miss window:  compute_batch 304ms · queue=0ms · buffered=0.0MB
+```
+
+Every probe answered at ~100 teach ops; they stop at **50,355 pairs × 4 reps = 201,420 ops**. The donor is healthy throughout, so this is neither a broken path (45 answers) nor a sick card (304 ms) — it is contention for the probe's op. ⭐ **And the probe cannot win:** `priority` has one behavioural use in `gpu.js` (`if (!priority && pending >= 4) return false;`) — it bypasses a *local* backpressure refusal and carries no priority to the donor, so the probe queues behind all 201,420 ops. ⛔ Same failure as the 8 s → 20 s fix; **raising the budget again is the wrong lever** (a 200k-op phase could need minutes, and blocking a gate that long is worse than the CPU fallback). **Settles on:** logging the probe's matrix name and in-flight teach-op count at miss time, then choosing between donor-side op priority and deferring probes until a large lane drains.
+
+⚠ **And `refused=0` was never evidence.** I cited it twice as proof the socket was healthy; the priority flag makes it constant by construction. **A field that cannot vary is not a measurement.**
+
 **② The gate probe is NOT broken. I convicted it on samples that were not clean.**
 
 ```
