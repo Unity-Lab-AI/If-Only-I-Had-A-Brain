@@ -51,6 +51,30 @@ both     lifetime no-entry list 16
 
 She re-asked for all 17 and it cost **twice as long**. `_vocabPermanentMiss` is read within a boot but **was never saved**, while its log line said *"lifetime"* and the comment beside it said *"for the rest of this boot"*. It is the **GATEVOCAB defect one field above it in the same save block** — a receipt kept in memory only is re-earned at every restart. Now persisted and merged on restore, with the 5,000 bound kept because this set is residue, not her vocabulary. ⚠ **I accepted a log line's own adjective as evidence**; one repeat measurement broke it.
 
+## ⭐ Third cell passed — `TALK 0/10` three for three, and my new metric already failed
+
+`science/pre-K` **PASSED in 2,137.9 s**. **Cells 2 → 3 · gates 24 → 36 · 59 sections.**
+
+```
+GateVerdict ✓ PASS science/pre-K — READ 10/10 (100%), TALK 0/10 (0%)
+TALK fail: living, fire, meow, cold, above, sun, hear, grow, hot, animal
+STUDENT [SKIPPED — not-yet-readable]
+```
+
+**Three cells, three unrelated word sets, 30 distinct words failed, READ 10/10 every time.**
+
+```
+"what is your name?"            → NO ANSWER      ← new: silence
+"is the sun hot?"               → "Surface tail tail late saw tail tail tail tail late saw tail!"
+"what is a telescope?"          → NO ANSWER
+"can you say the word animal?"  → "Growl grew late saw tail tail tail late saw saw tail tail."
+24 words · 6 unique · 75% reuse · in every answer: tail late saw
+asked for "sun" → ABSENT · asked for "animal" → ABSENT
+LOCK POINT — 12, 12 → detector reports NO LOCK
+```
+
+⛔⛔ **My lock-point metric, one pass old, reported the wrong thing.** It tests whether *one* word takes ≥75 % of the tail. She has moved from a single attractor (`ride`×10) to a **three-word rotation** (`tail`/`late`/`saw`) — equally degenerate, invisible to that test. ⭐ **The right measure is degeneracy, not domination:** unique words per answer (**4 and 5** of 12) or reuse rate (**75 %**). ⚠ Sixth measurement tonight that didn't measure what I intended, and the first whose flaw showed up one pass after I proposed it. **Third clause for the rule: a metric defined from one observation usually encodes that observation's accident.**
+
 ## ⭐ Second cell passed — `TALK 0/10` is general, and her speech failure has a shape
 
 `math/pre-K` **PASSED in 812.3 s** (vs 4,205.6 s for ela). **Cells 1 → 2 · gates 12 → 24 · 36 sections.**
