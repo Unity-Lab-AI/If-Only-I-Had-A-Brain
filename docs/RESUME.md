@@ -255,6 +255,35 @@
 >             teach-op count at miss time
 > ```
 >
+> ```
+>   ⭐⭐⭐ HER FIRST CELL PASS. ela/pre-K complete in 4,205.6s (70 min), PASSED on
+>   CELL 0→1  attempt 1, now on math/pre-K. 27 section passes, 12 gates completed.
+>             READ 10/10 (100%). TALK 0/10 (0%) -- failed rhyme, rhyme, ball,
+>             read, name, book, page, cat, fish, egg. Letter readiness
+>             recognizedLetters=2/5 (a->a ok, b->z, c->v, d->e, e->e ok) in
+>             37,491 ms. maxEmissionLen=1. canTalkAtAll=false. STUDENT battery
+>             SKIPPED as not-yet-readable. ⭐ That resolves the row's named
+>             criterion in the "it did not" column: SHE READS PERFECTLY AND
+>             CANNOT PRODUCE ONE TAUGHT WORD
+>   ⛔⛔ THE  SHE ADVANCES ANYWAY, BY DESIGN -- her own log: "cell PASSES on
+>   BIG ONE  learning completion (gate checks ran ADVISORY; test-question
+>             correctness not required, per the 2026-06-27 rule)". The walk's
+>             criterion is CONTENT COMPLETION, so TALK 0/10 and
+>             canTalkAtAll=false do not stop her reaching math/pre-K or anything
+>             after it. CELLS PASSING IS NOT EVIDENCE SHE CAN SPEAK, and a walk
+>             that reaches PhD proves only that the content was PRESENTED. The
+>             gates are instruments here, not gates
+>   ⭐ TALK   sixth talk, right after the pass: "*Child ride help ride ride ride
+>   RECORD   ride ride ride ride ride ride*" / "Nose get ride ride help again
+>             again ride ride ride ride ride." / "Fact get land ride ride near
+>             ride ride ride ride ride morning." -- 36 words, 10 unique, 72%
+>             reuse, and RIDE TEN TIMES in one twelve-word answer. Production
+>             collapsed onto a single attractor, which is the same story the
+>             gate tells from the other side. ⚠ topic ratio 0.67 (2 observed vs
+>             3.00 expected) is NOT claimed as an effect -- sampling error
+>             exceeds it at these counts
+> ```
+>
 > **Pick up here:** the gate-probe experiment, named exactly — ask the live donor for the same bound matrix **both ways in one instrument** (`gpuSparsePropagate` standalone vs `gpuSparsePropagateBound`), and route the probe through `gpuSparsePropagateAuto` only if the bound form answers. Do it when she is not mid-walk. Then the gate-probe verdict (**0 of 8 so far, every sample taken with no live proxy**, so `DREAM_PROBE_ACK_MS` stays untouched until a window on a 17/17 boot). Then her first **cell** pass, which is the single key to the whole remaining speech read list. Everything else on `FIRSTSTART.1` is built and waiting on her.
 
 > ## ⭐ 2026-11-28 — THE BOARD IS CLOSED AND TEMPLATED, AND SHE IS BEING STARTED

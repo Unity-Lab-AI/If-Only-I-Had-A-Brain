@@ -51,6 +51,24 @@ both     lifetime no-entry list 16
 
 She re-asked for all 17 and it cost **twice as long**. `_vocabPermanentMiss` is read within a boot but **was never saved**, while its log line said *"lifetime"* and the comment beside it said *"for the rest of this boot"*. It is the **GATEVOCAB defect one field above it in the same save block** — a receipt kept in memory only is re-earned at every restart. Now persisted and merged on restore, with the 5,000 bound kept because this set is residue, not her vocabulary. ⚠ **I accepted a log line's own adjective as evidence**; one repeat measurement broke it.
 
+## ⭐⭐ HER FIRST CELL PASS — and she reads perfectly while unable to speak at all
+
+`ela/pre-K` completed in **4,205.6 s (70 min)**, **passed on attempt 1**; she is now on `math/pre-K`. Ledger **0 → 1 cells**. At the transition: **27 section passes, 12 gates completed.**
+
+```
+READ                10/10 (100%)
+TALK                 0/10 (0%)   fail: rhyme rhyme ball read name book page cat fish egg
+letter readiness    recognizedLetters=2/5   a→a ✓  b→z ✗  c→v ✗  d→e ✗  e→e ✓   (37,491ms)
+emission capability maxEmissionLen=1 · canTalkAtAll=false
+STUDENT battery     SKIPPED — not-yet-readable (2/5 letter probes)
+```
+
+⭐ **That resolves this row's named criterion in the "it did not" column: TALK 0/10.**
+
+⛔⛔ **And the most important thing learned tonight — she advances anyway, by design.** Her log: *"cell PASSES on learning completion (gate checks ran ADVISORY; test-question correctness not required, per the 2026-06-27 rule)"*. **The walk's criterion is CONTENT COMPLETION, so `TALK 0/10` and `canTalkAtAll=false` do not stop her reaching `math/pre-K` or anything beyond.** **Cells passing is not evidence she can speak; a walk that reaches PhD proves only that the content was presented.** The gates are instruments here, not gates.
+
+**Sixth talk, taken right after the pass:** *"\*Child ride help ride ride ride ride ride ride ride ride ride\*"* · *"Nose get ride ride help again again ride ride ride ride ride."* · *"Fact get land ride ride near ride ride ride ride ride morning."* — 36 words, **10 unique**, 72 % reuse, **`ride` ten times in one twelve-word answer.** Production collapsed onto a single attractor — the same story the gate tells from the other side. ⚠ Topic test `ratio 0.67` (2 observed vs 3.00 expected) is **not** claimed as an effect; sampling error exceeds it at these counts.
+
 ## ⛔ Fifth talk record — the Jaccard metric is confounded, both readings withdrawn
 
 After her 9th section pass, same three questions. Her words: *"She took tired went plants went left left again plants break left!"* · *"He afraid mail went again left left afraid land plants again left!"* · *"Yes mouse plants afraid left hat land went tired get left plants!"* — 36 words, **16 unique**, 56 % reuse, `Jaccard 0.38`.
