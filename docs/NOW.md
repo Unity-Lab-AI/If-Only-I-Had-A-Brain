@@ -51,6 +51,32 @@ both     lifetime no-entry list 16
 
 She re-asked for all 17 and it cost **twice as long**. `_vocabPermanentMiss` is read within a boot but **was never saved**, while its log line said *"lifetime"* and the comment beside it said *"for the rest of this boot"*. It is the **GATEVOCAB defect one field above it in the same save block** — a receipt kept in memory only is re-earned at every restart. Now persisted and merged on restore, with the 5,000 bound kept because this set is residue, not her vocabulary. ⚠ **I accepted a log line's own adjective as evidence**; one repeat measurement broke it.
 
+## ⭐ Second cell passed — `TALK 0/10` is general, and her speech failure has a shape
+
+`math/pre-K` **PASSED in 812.3 s** (vs 4,205.6 s for ela). **Cells 1 → 2 · gates 12 → 24 · 36 sections.**
+
+```
+GateVerdict ✓ PASS math/pre-K — READ 10/10 (100%), TALK 0/10 (0%)
+TALK fail: big, six, two, small, number, less, eight, five, triangle, circle
+```
+
+**Two cells, two unrelated word sets, 20 distinct words failed, READ perfect both times — the production failure is general, not an ELA artefact.**
+
+The talk right after found structure the earlier five missed:
+
+```
+anchor      "*Child drawer | ride x10*"           3 unique
+just-taught "Nice get soon land | ride x8"        5 unique
+not-taught  "Fact get again | ride x9"            4 unique
+say-a-word  "Fine hungry again | ride x9"         4 unique
+48 words · 11 unique · 77% reuse · ride in EVERY answer
+asked for "two" → ABSENT · asked for "circle" → ABSENT
+```
+
+⭐ **She emits 2–4 distinct words that DO vary with the question, then locks onto one word for the rest of the cap.** The openings differ every time, so the question reaches her first few words; then emission cannot leave a single potentiated unit and `DREAM_CHAT_MAX_WORDS` (12) pads the remainder. **`ride` has been that attractor across two consecutive talks.** This is the chat-side twin of `TALK 0/10` + `maxEmissionLen=1`: recognition intact, production locked.
+
+⭐ **Carry forward the LOCK POINT — distinct words before the attractor takes over (2–4 now).** Growing = production improving. Flat while cells accumulate = the walk advancing without her gaining speech, which the advisory-gate design permits.
+
 ## ⭐⭐ HER FIRST CELL PASS — and she reads perfectly while unable to speak at all
 
 `ela/pre-K` completed in **4,205.6 s (70 min)**, **passed on attempt 1**; she is now on `math/pre-K`. Ledger **0 → 1 cells**. At the transition: **27 section passes, 12 gates completed.**
