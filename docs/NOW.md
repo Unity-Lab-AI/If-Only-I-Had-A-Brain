@@ -51,6 +51,16 @@ both     lifetime no-entry list 16
 
 She re-asked for all 17 and it cost **twice as long**. `_vocabPermanentMiss` is read within a boot but **was never saved**, while its log line said *"lifetime"* and the comment beside it said *"for the rest of this boot"*. It is the **GATEVOCAB defect one field above it in the same save block** — a receipt kept in memory only is re-earned at every restart. Now persisted and merged on restore, with the 5,000 bound kept because this set is residue, not her vocabulary. ⚠ **I accepted a log line's own adjective as evidence**; one repeat measurement broke it.
 
+## ✅ The stage marks are live — a 15-minute opaque phase now reports its position
+
+```
+phase=_teachSentenceList +919s
+  sentlist:rep2/3:sent86/5138
+  sentlist:rep3/3:sent5138/5138      ← final rep, last sentence: completing, not wedged
+```
+
+**5,138 sentences × 3 reps = 15,414 sentence teaches**, ~60 ms each. Before tonight a stall in this phase printed `cell:phase-gap:_teachSentenceList` with the **seq frozen** and the age climbing to 68 s — naming a method that had already returned, and leaving 919 s of real work indistinguishable from a hang. **A phase that cannot report its position reads as a wedge; the same phase reporting `sent86/5138` reads as work.** Stalls in this window now carry real tags (`_teachFillTheGap-done(+104ms / +2934ms / +576ms)`) instead of the stale gap tag.
+
 ## Two verdicts corrected by live measurement
 
 **① The teach fix is confirmed on her own profiler — and my extrapolation over-promised.**
