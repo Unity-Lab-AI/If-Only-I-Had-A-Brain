@@ -77,6 +77,12 @@ at the first all-miss window:  compute_batch 304ms · queue=0ms · buffered=0.0M
 
 Every probe answered at ~100 teach ops; they stop at **50,355 pairs × 4 reps = 201,420 ops**. The donor is healthy throughout, so this is neither a broken path (45 answers) nor a sick card (304 ms) — it is contention for the probe's op. ⭐ **And the probe cannot win:** `priority` has one behavioural use in `gpu.js` (`if (!priority && pending >= 4) return false;`) — it bypasses a *local* backpressure refusal and carries no priority to the donor, so the probe queues behind all 201,420 ops. ⛔ Same failure as the 8 s → 20 s fix; **raising the budget again is the wrong lever** (a 200k-op phase could need minutes, and blocking a gate that long is worse than the CPU fallback). **Settles on:** logging the probe's matrix name and in-flight teach-op count at miss time, then choosing between donor-side op priority and deferring probes until a large lane drains.
 
+**②c The model tested, then refined by its own exceptions — 128 answered, 8 missed, 94.1 %.**
+
+A prediction made before looking: probes should recover on leaving the `SPEAK3` lanes. They did — `ok=29 · 25 · 11 · 11 · 3 · 2 · 2`, every one `miss=0`, during 6–24 pair phases. Across the boot: **20 windows, 12 entirely clean.**
+
+⛔ **But the simple dose-response is wrong.** Of the 8 misses, 6 sit in the `SPEAK3` lanes (50,355 / 4,455 / 1,377 pairs) and **2 sit in `VMRELATE-ATTACH`, a 2-pair phase** — sandwiched between MID and HI. Teach frames are fire-and-forget, so **a 201,420-op backlog outlives the phase that queued it**: a tiny phase riding behind a huge one inherits its queue. **The refined claim: probes starve on in-flight teach BACKLOG, not on the current phase's size.** ⚠ I nearly wrote "zero exceptions" off the clean recovery windows — there are two, they are 25 % of the misses, and they change what this is measured against. They also point at the already-named settling instrument: the in-flight teach-op count at miss time.
+
 ⚠ **And `refused=0` was never evidence.** I cited it twice as proof the socket was healthy; the priority flag makes it constant by construction. **A field that cannot vary is not a measurement.**
 
 **② The gate probe is NOT broken. I convicted it on samples that were not clean.**

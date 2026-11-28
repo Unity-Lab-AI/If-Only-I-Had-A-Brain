@@ -236,6 +236,25 @@
 >             CONSTRUCTION. A field that cannot vary is not a measurement
 > ```
 >
+> ```
+>   ⭐⭐ TESTED  the starvation model predicted recovery on leaving the SPEAK3
+>   THEN       lanes, and it recovered: ok=29, 25, 11, 11, 3, 2, 2 -- every one
+>   REFINED    miss=0 -- during 6-24 pair phases. Boot totals: 20 windows, 12
+>             entirely clean, 128 probes ANSWERED, 8 missed, 94.1%.
+>   ⛔ BUT     the simple dose-response is WRONG and checking is the only reason
+>   2 OF 8    I know. 6 of the 8 misses sit in SPEAK3 LO/MID/HI (50,355 / 4,455
+>   BREAK IT  / 1,377 pairs) -- and 2 sit in VMRELATE-ATTACH, a TWO-PAIR phase,
+>             sandwiched between MID and HI. Teach frames are fire-and-forget,
+>             so a 201,420-op BACKLOG OUTLIVES THE PHASE THAT QUEUED IT: a tiny
+>             phase riding behind a huge one inherits its queue. ⭐ Refined
+>             claim: probes starve on IN-FLIGHT TEACH BACKLOG, not on the
+>             current phase's size. ⚠ I nearly wrote "zero exceptions" off the
+>             clean recovery windows; there are two, they are 25% of the misses,
+>             and they change what the thing is measured AGAINST. They also
+>             point at the already-named settling instrument -- the in-flight
+>             teach-op count at miss time
+> ```
+>
 > **Pick up here:** the gate-probe experiment, named exactly — ask the live donor for the same bound matrix **both ways in one instrument** (`gpuSparsePropagate` standalone vs `gpuSparsePropagateBound`), and route the probe through `gpuSparsePropagateAuto` only if the bound form answers. Do it when she is not mid-walk. Then the gate-probe verdict (**0 of 8 so far, every sample taken with no live proxy**, so `DREAM_PROBE_ACK_MS` stays untouched until a window on a 17/17 boot). Then her first **cell** pass, which is the single key to the whole remaining speech read list. Everything else on `FIRSTSTART.1` is built and waiting on her.
 
 > ## ⭐ 2026-11-28 — THE BOARD IS CLOSED AND TEMPLATED, AND SHE IS BEING STARTED
