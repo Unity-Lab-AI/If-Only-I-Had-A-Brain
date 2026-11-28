@@ -51,7 +51,25 @@ both     lifetime no-entry list 16
 
 She re-asked for all 17 and it cost **twice as long**. `_vocabPermanentMiss` is read within a boot but **was never saved**, while its log line said *"lifetime"* and the comment beside it said *"for the rest of this boot"*. It is the **GATEVOCAB defect one field above it in the same save block** — a receipt kept in memory only is re-earned at every restart. Now persisted and merged on restore, with the 5,000 bound kept because this set is residue, not her vocabulary. ⚠ **I accepted a log line's own adjective as evidence**; one repeat measurement broke it.
 
-## ⛔ Fourth talk record — the question does not reach her answer, measured
+## ⛔ Fifth talk record — the Jaccard metric is confounded, both readings withdrawn
+
+After her 9th section pass, same three questions. Her words: *"She took tired went plants went left left again plants break left!"* · *"He afraid mail went again left left afraid land plants again left!"* · *"Yes mouse plants afraid left hat land went tired get left plants!"* — 36 words, **16 unique**, 56 % reuse, `Jaccard 0.38`.
+
+I was about to file 1.00 → 0.38 as the first evidence a question reaches her. Scored against chance (expected shared = |A|·|B| / pool):
+
+```
+                  pool   |A|·|B|   shared   chance-expected   ratio   Jaccard
+after 8 sections    4     3 · 3       3          2.25          1.33    1.00
+after 9 sections   16     8 · 10      5          5.00          1.00    0.38
+```
+
+⛔ **With a 4-word pool the maximum shared count IS 3 — so Jaccard 1.00 was forced** and last pass's *"the question does not reach her answer, measured"* is **withdrawn**. ⛔ **And 0.38 is exactly chance** (5 observed vs 5.00 expected), so it is not evidence of topic sensitivity either.
+
+⭐ **The metric is wrong, not the question.** Jaccard is dominated by how many words she has available, which swings 4 → 18 between talks. **Use observed-shared vs chance-expected-shared given the pool.** By that measure no topic effect is detectable — and no absence is provable from this test.
+
+⭐ Fifth measurement problem tonight and **the first caught before it was written down as a result.** The rule gains a clause: ask what would have falsified it — *and then ask what else could produce the result you got.*
+
+## ⛔ ~~Fourth talk record — the question does not reach her answer, measured~~ — withdrawn above
 
 After her 8th section pass, in `_teachConcreteSentences`. The useless corpus test was replaced with one that can come out either way: an anchor, a **just-taught** topic, and a **never-taught** topic.
 
