@@ -51,6 +51,24 @@ both     lifetime no-entry list 16
 
 She re-asked for all 17 and it cost **twice as long**. `_vocabPermanentMiss` is read within a boot but **was never saved**, while its log line said *"lifetime"* and the comment beside it said *"for the rest of this boot"*. It is the **GATEVOCAB defect one field above it in the same save block** — a receipt kept in memory only is re-earned at every restart. Now persisted and merged on restore, with the 5,000 bound kept because this set is residue, not her vocabulary. ⚠ **I accepted a log line's own adjective as evidence**; one repeat measurement broke it.
 
+## ⛔⛔ Kindergarten's dominant stall class: `_teachFillTheGap-done`, worst pin 49.3 s
+
+Confirmed across **two independent five-minute windows** — the first was logged as a reading and not filed; the second matched it.
+
+```
+window 1   15,419 · 13,014 · 8,433 · 18,250 · 22,632 ms          ≈78 s
+window 2   20,889 · 23,383 · 11,945 · 12,320 · 7,624 · 17,401 ms ≈94 s
+worst of boot  49,254 · 34,648 · 25,344 · 25,169 · 23,494 · 23,383 · 22,632 · 22,567 ms
+class share    _teachFillTheGap-done = 22 of 49 stalls
+total pin time 624,134 ms = 624 s   (~109 s is the weights restore → ~515 s teach-time)
+```
+
+Her `ela/kindergarten` cell has run **~75 min** with section passes **held at 153 for seven passes**; stalls went **38 → 43 → 49**.
+
+⭐ All carry a **fresh `+0ms`** stage age — named at the instant they happen. ⚠ **Read the tag precisely: `-done` marks the point AFTER `_teachFillTheGap` returned**, so the blocker is whatever runs next in the kindergarten sentence lane, *not* the fill-the-gap work. Calling it "the fill-the-gap stall" would be the stale-tag mistake in a new costume. She recovers every time and `still PAUSED` is **0** — cost, not a wedge — but a 49 s pin means dashboard, chat and `/health` are dead for 49 s, which is the class that read as a crash earlier tonight.
+
+⚠ **What would settle which call blocks:** a `_tstage` mark inside the lane that runs right after `_teachFillTheGap` returns — the same change that turned a 919 s opaque `_teachSentenceList` into a `sent N/5138` readout. Not made, no code changed.
+
 ## ⭐ Sixth cell — her speech structure improved sharply, relevance still zero
 
 `life/pre-K` **PASSED in 750.0 s**. **Cells 5 → 6**, and the corrected counter now tracks cells exactly (`GateVerdict` = 6).
