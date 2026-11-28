@@ -51,6 +51,15 @@ both     lifetime no-entry list 16
 
 She re-asked for all 17 and it cost **twice as long**. `_vocabPermanentMiss` is read within a boot but **was never saved**, while its log line said *"lifetime"* and the comment beside it said *"for the rest of this boot"*. It is the **GATEVOCAB defect one field above it in the same save block** — a receipt kept in memory only is re-earned at every restart. Now persisted and merged on restore, with the 5,000 bound kept because this set is residue, not her vocabulary. ⚠ **I accepted a log line's own adjective as evidence**; one repeat measurement broke it.
 
+## ⭐ Two kinds of donor reconnect, and only one of them hurts
+
+```
+EXPENSIVE   PARTITION … · moved: cortex, cerebellum, …   → full 4-5GB re-upload, >=6.1 min PAUSED
+FREE        PARTITION … · 8/8 clusters placed            → 0 uploads, 0 pause, compute 1,208ms
+```
+
+A second donor registered mid-walk and cost **nothing**: zero `sparse chunked upload` lines after it, compute answering at 6,523 ms then 1,208 ms with `queue=0ms`, `CELL ALIVE` continuing to #168, `still PAUSED` 0. Its matrices were still resident on the same physical card. **The tell is the `moved:` prefix on the partition line** — the registration count alone cannot distinguish a free reconnect from a costly one. ⚠ So counting clean departures (10 → 11) is right; counting them as *damage* is not.
+
 ## ✅ The stage marks are live — a 15-minute opaque phase now reports its position
 
 ```
