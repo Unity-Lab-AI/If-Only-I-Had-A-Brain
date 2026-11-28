@@ -9471,6 +9471,29 @@ class ServerBrain {
             // exam words (hours per press). Persisted like definitions.
             vocabTaughtWords: cortex._vocabTaughtWordsPersist
               ? Array.from(cortex._vocabTaughtWordsPersist) : [],
+            // ⛔⛔ THE NO-ENTRY SET CALLED ITSELF "LIFETIME" AND ITS LIFETIME WAS
+            // ONE PROCESS. `_vocabPermanentMiss` holds the words the dictionary
+            // POSITIVELY has no entry for — harvested proper nouns and invented
+            // names out of her own story material, which can never resolve. It
+            // was read within a boot (an earlier fix: the set had been
+            // write-only) but it was never SAVED, while its own log line called
+            // it a "lifetime no-entry list" and the code comment beside it said
+            // the words are recorded "so this cell stops re-requesting them for
+            // the rest of this boot".
+            //
+            // Measured across two consecutive boots of the same cell:
+            // `PRE-CELL VOCAB TAUGHT NOTHING — 0 Hebbian fires across 0/17
+            // words` in **76 s**, then the same 17 words again in **156 s**,
+            // both reporting `lifetime no-entry list 16`. She re-asked for every
+            // one of them, and it cost twice as long the second time.
+            //
+            // ⭐ This is the GATEVOCAB defect one field above, exactly: a receipt
+            // kept in memory only is re-earned at every restart. Persisted the
+            // same way — UNCAPPED here is wrong (unlike her vocabulary this set
+            // is pure residue), so the in-memory 5,000 bound is preserved on
+            // save rather than letting a boot-after-boot accretion grow forever.
+            vocabPermanentMiss: cortex._vocabPermanentMiss instanceof Set
+              ? Array.from(cortex._vocabPermanentMiss).slice(-5000) : [],
             // The words she has been taught to read, in the order she met them —
             // each new reading lesson goes back over a few of these.
             readTaughtWords: cortex._readTaughtWords instanceof Map
@@ -11057,6 +11080,22 @@ class ServerBrain {
             else if (typeof e === 'string') m.set(e, Date.now());
           }
           cortex._vocabTaughtWordsPersist = m;
+        }
+        // The no-entry set — words the dictionary positively has no entry for.
+        // Restored so she stops re-asking across restarts; without this the
+        // pre-cell vocab pass re-requested the same 17 unresolvable words every
+        // boot (76 s, then 156 s for the identical list). MERGED rather than
+        // replaced, so anything this boot has already learned to be unresolvable
+        // survives a restore that happens after the walk has begun.
+        if (Array.isArray(pending.vocabPermanentMiss) && pending.vocabPermanentMiss.length) {
+          if (!(cortex._vocabPermanentMiss instanceof Set)) cortex._vocabPermanentMiss = new Set();
+          for (const w of pending.vocabPermanentMiss) {
+            if (typeof w === 'string' && w) cortex._vocabPermanentMiss.add(w);
+          }
+          if (cortex._vocabPermanentMiss.size > 5000) {
+            cortex._vocabPermanentMiss = new Set([...cortex._vocabPermanentMiss].slice(-5000));
+          }
+          console.log(`[Brain] no-entry set restored — ${cortex._vocabPermanentMiss.size} word(s) the dictionary has no entry for, so she will not re-request them this boot (the pre-cell vocab pass was paying 76-156s per cell visit for this list).`);
         }
         if (Array.isArray(pending.readTaughtWords)) {
           const m = new Map();

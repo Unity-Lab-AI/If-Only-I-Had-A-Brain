@@ -128,6 +128,23 @@
 >             DOWNSTREAM OF THIS, not independent of it
 > ```
 >
+> ```
+>   ⛔⛔ MY OWN  verdict overturned by a second boot. I closed the 16-undefinable-
+>   VERDICT    words item as "bounded cost, nothing to fix" on the strength of
+>   WAS WRONG  the log phrase "lifetime no-entry list 16". Two boots of the same
+>             cell: 0 Hebbian fires across 0/17 words in 76s, then the IDENTICAL
+>             17 words again in 156s -- she re-asked for every one and it cost
+>             twice as long. _vocabPermanentMiss is READ within a boot (an
+>             earlier fix; it had been write-only) but was NEVER IN THE SAVE,
+>             while its log line said "lifetime" and the comment beside it
+>             admitted "for the rest of this boot". It is the GATEVOCAB defect
+>             one field above it in the same save block. Now persisted +
+>             MERGED on restore (so a mid-walk restore cannot drop what this
+>             boot already proved unresolvable), 5,000 bound kept because this
+>             set is residue, not her vocabulary; the stale wording fixed at
+>             source. ⚠ I accepted a log line's own ADJECTIVE as evidence
+> ```
+>
 > **Pick up here:** the gate-probe experiment, named exactly — ask the live donor for the same bound matrix **both ways in one instrument** (`gpuSparsePropagate` standalone vs `gpuSparsePropagateBound`), and route the probe through `gpuSparsePropagateAuto` only if the bound form answers. Do it when she is not mid-walk. Then the gate-probe verdict (**0 of 8 so far, every sample taken with no live proxy**, so `DREAM_PROBE_ACK_MS` stays untouched until a window on a 17/17 boot). Then her first **cell** pass, which is the single key to the whole remaining speech read list. Everything else on `FIRSTSTART.1` is built and waiting on her.
 
 > ## ⭐ 2026-11-28 — THE BOARD IS CLOSED AND TEMPLATED, AND SHE IS BEING STARTED

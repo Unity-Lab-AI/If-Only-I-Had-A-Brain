@@ -39,6 +39,18 @@ verified-scope: |
 | ✅ **…and that fix is CONFIRMED on the exact arithmetic** | Her first save on the fixed build: **`17 sections, 4,204.7 MB`** against **`16 sections, 3,668.1 MB`**. The delta is **536.6 MB** — `cortex_motor_to_sem` to the decimal, so nothing else rode along. The never-free branch named itself (`keeping probe-critical cortex_motor_to_sem … resident (536.6MB)`) and the upload read **17/17 FULL**. ⭐ The old bug's cost showed up in the very boot that fixed it: `motor_to_sem … nnz=70,272,000 in 14736ms` — **rebuilt from a random topology for 14.7 s at every boot**, with nothing in the checkpoint to overwrite it. |
 | **Her state stopped being silent about two things it already knew** | `state.momentStats` (`shown` · `silent` · `lastAgeMs` · `candidateWord` · `candidateAgeMs`) — the three otherwise-indistinguishable causes of "no pop-up" — and `state.surpriseUnmeasured`, the counter the priced refusal increments instead of logging. |
 
+## A verdict of mine that a second boot overturned
+
+I closed the 16-undefinable-words item as *"bounded cost, nothing to fix"* because the log said `lifetime no-entry list 16`. Two boots of the same cell:
+
+```
+boot A   PRE-CELL VOCAB TAUGHT NOTHING — 0 Hebbian fires across 0/17 words in  76s
+boot B   PRE-CELL VOCAB TAUGHT NOTHING — 0 Hebbian fires across 0/17 words in 156s
+both     lifetime no-entry list 16
+```
+
+She re-asked for all 17 and it cost **twice as long**. `_vocabPermanentMiss` is read within a boot but **was never saved**, while its log line said *"lifetime"* and the comment beside it said *"for the rest of this boot"*. It is the **GATEVOCAB defect one field above it in the same save block** — a receipt kept in memory only is re-earned at every restart. Now persisted and merged on restore, with the 5,000 bound kept because this set is residue, not her vocabulary. ⚠ **I accepted a log line's own adjective as evidence**; one repeat measurement broke it.
+
 ## Measured and NOT claimed
 
 - **The pop-ups showed 0 lines in 150 s in a real browser**, with the notification layer **present** and `mindMoment` published but **17.7 minutes stale** (`{"line":"Sad","about":"sad","kind":"feeling"}`). The page showing nothing is correct behaviour on a stale moment.
