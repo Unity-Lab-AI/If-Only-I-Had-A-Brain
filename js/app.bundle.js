@@ -15843,7 +15843,7 @@ var CLUSTER_HEBBIAN_MIXIN = {
             if (_projBytes < _freeMinBytes) {
               console.log(`[CPU-CSR-free] keeping ${key} resident (${_freedMB}MB < ${Math.round(_freeMinBytes / 1048576)}MB pressure gate) \u2014 checkpoints stay complete, donor churn stays lossless.`);
             } else if (PROBE_CRITICAL_CPU_CSR.has(projName)) {
-              console.log(`[CPU-CSR-free] keeping probe-critical ${key} CPU arrays resident (${_freedMB}MB) \u2014 needed for READ/TALK/DYN-PROD gate probes AND for checkpoint completeness (freed matrices are skipped by the save; freeing this would silently stop persisting the largest section of her brain).`);
+              console.log(`[CPU-CSR-free] keeping probe-critical ${key} CPU arrays resident (${_freedMB}MB) \u2014 needed for READ/TALK/DYN-PROD gate probes AND for checkpoint completeness (freed matrices are skipped by the save, silently, so freeing this would stop persisting this section of her brain entirely and leave nothing to re-upload to a donor that reconnects).`);
             } else {
               proj.values = null;
               proj.colIdx = null;

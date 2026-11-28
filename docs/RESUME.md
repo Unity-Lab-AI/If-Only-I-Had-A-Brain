@@ -91,7 +91,44 @@
 >             list and began the cell. Bounded cost, correct handling
 > ```
 >
-> **Pick up here:** her next boot should log **17 sections** saved and **17/17** after a resync — that is what closes the save fix. Then the gate-probe verdict (**0 of 8 so far, every sample taken with no live proxy**, so `DREAM_PROBE_ACK_MS` stays untouched until a window on a 17/17 boot). Then her first **cell** pass, which is the single key to the whole remaining speech read list. Everything else on `FIRSTSTART.1` is built and waiting on her.
+> ```
+>   ⭐⭐ CLOSED  the save fix, on the exact arithmetic. First save on the fixed
+>   ON A NUMBER build: "17 sections, 4,204.7 MB" against "16 sections, 3,668.1 MB"
+>             -- a delta of 536.6 MB, cortex_motor_to_sem to the decimal, so
+>             nothing else rode along. The never-free branch named itself
+>             ("keeping probe-critical cortex_motor_to_sem ... resident
+>             (536.6MB)") and the upload read 17/17 FULL. The on-disk proof came
+>             first: "ready to restore -- 16 sections queued" for 17 live
+>             matrices. ⭐ And the old bug's cost was visible in the boot that
+>             fixed it: motor_to_sem nnz=70,272,000 built in 14,736 ms -- she was
+>             reconstructing that pathway from a RANDOM TOPOLOGY every boot,
+>             because the checkpoint had nothing to write over it
+>   ⛔⛔ REAL  the gate probe, now on CLEAN samples. ok=0 miss=1 on 5 windows,
+>   DEFECT    refused=0, all taken AFTER 17/17 FULL with no donor disconnect in
+>             between and the card to itself ("Main tick paused while curriculum
+>             runs gate probe"). Contention and contamination both ruled out, and
+>             NO donor-side error is logged -- it just never answers through two
+>             20 s budgets. MECHANISM: gpuSparsePropagateAuto already routes a
+>             cluster-bound matrix to the bound form, and the probe BYPASSES that
+>             dispatcher, always shipping the matrix-local STANDALONE form --
+>             while every matrix went up cluster-bound with "standalone VRAM
+>             overhead skipped", so the buffers that form scatters into were
+>             never allocated. Her teach frames prove the donor services bound
+>             ops fine (557 ms).
+>   ⛔ NOT    and deliberately so. The probe's own comment says the donor is
+>   CHANGED   "STANDALONE-only", citing v0.3.11 against this donor's 0.3.58, and
+>             it records a live conviction from 2026-08-21 whose fix was to
+>             switch TO standalone -- which still reads zero successes. Flipping
+>             the form blind risks re-breaking that fight. The missing fact is
+>             which form this donor answers for a BOUND matrix, and that
+>             measurement is not worth taking against her live donor mid-train.
+>             DREAM_PROBE_ACK_MS stays untouched: the budget is not the bug
+>   ⚠ WATCH   every gate probe falling to the CPU path is the slow lane, and her
+>             gates are what let a cell pass -- so 0 CELL PASSES MAY BE
+>             DOWNSTREAM OF THIS, not independent of it
+> ```
+>
+> **Pick up here:** the gate-probe experiment, named exactly — ask the live donor for the same bound matrix **both ways in one instrument** (`gpuSparsePropagate` standalone vs `gpuSparsePropagateBound`), and route the probe through `gpuSparsePropagateAuto` only if the bound form answers. Do it when she is not mid-walk. Then the gate-probe verdict (**0 of 8 so far, every sample taken with no live proxy**, so `DREAM_PROBE_ACK_MS` stays untouched until a window on a 17/17 boot). Then her first **cell** pass, which is the single key to the whole remaining speech read list. Everything else on `FIRSTSTART.1` is built and waiting on her.
 
 > ## ⭐ 2026-11-28 — THE BOARD IS CLOSED AND TEMPLATED, AND SHE IS BEING STARTED
 >

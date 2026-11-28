@@ -1158,7 +1158,12 @@ export const CLUSTER_HEBBIAN_MIXIN = {
               // last pull on a drop, so it only makes sense once weights are
               // replicated across several donors (DF.7 data-parallel). At one
               // live donor there is no redundancy to lean on. Do not free this.
-              console.log(`[CPU-CSR-free] keeping probe-critical ${key} CPU arrays resident (${_freedMB}MB) — needed for READ/TALK/DYN-PROD gate probes AND for checkpoint completeness (freed matrices are skipped by the save; freeing this would silently stop persisting the largest section of her brain).`);
+              // ⚠ The tail of this line used to read "would silently stop
+              // persisting the largest section of her brain" — true of
+              // `intraSynapses`, which it was written for, and NOT true of
+              // `motor_to_sem`, added to this set 2026-11-28. A shared log line
+              // must not assert a property of only one of its subjects.
+              console.log(`[CPU-CSR-free] keeping probe-critical ${key} CPU arrays resident (${_freedMB}MB) — needed for READ/TALK/DYN-PROD gate probes AND for checkpoint completeness (freed matrices are skipped by the save, silently, so freeing this would stop persisting this section of her brain entirely and leave nothing to re-upload to a donor that reconnects).`);
             } else {
               // Free the CPU CSR. `SparseMatrix.propagate` has a
               // null-CSR guard that returns a zero vector for any stale
