@@ -51,6 +51,21 @@ both     lifetime no-entry list 16
 
 She re-asked for all 17 and it cost **twice as long**. `_vocabPermanentMiss` is read within a boot but **was never saved**, while its log line said *"lifetime"* and the comment beside it said *"for the rest of this boot"*. It is the **GATEVOCAB defect one field above it in the same save block** — a receipt kept in memory only is re-earned at every restart. Now persisted and merged on restore, with the 5,000 bound kept because this set is residue, not her vocabulary. ⚠ **I accepted a log line's own adjective as evidence**; one repeat measurement broke it.
 
+## ⭐ A repeating loop pin that names itself: `runner:figures`, ~8 s a time
+
+During `social/pre-K` the stall count went **23 → 27 in one five-minute window**, and all four are the same thing:
+
+```
+5304ms → RECOVERED after 7707ms    phase="curriculum"  teachStage=runner:figures(+500ms)
+5297ms → RECOVERED after 7810ms    phase="curriculum"  teachStage=runner:figures(+500ms)
+5189ms → RECOVERED after 7793ms    phase="curriculum"  teachStage=runner:figures(+500ms)
+5075ms → RECOVERED after 8578ms    phase="curriculum"  teachStage=runner:figures(+500ms)
+```
+
+**≈32 s of loop pins in that window**, each with a **fresh** 500 ms stage age — named as it happens, not inherited from a stale tag. Before tonight this would have read `cell:phase-gap:…` with a frozen seq pointing at a method that had already returned. She recovers every time, so it is a **cost, not a wedge** — but ~8 s of unresponsive dashboard/chat per figure.
+
+⚠ **What would settle whether it is avoidable:** whether the figure lane is chunked like the teach propagates (`propagateChunked`, which fixed the 1–10 s probe/gate slabs) or runs as one synchronous slab. Not investigated, no code touched.
+
 ## ⭐ Third cell passed — `TALK 0/10` three for three, and my new metric already failed
 
 `science/pre-K` **PASSED in 2,137.9 s**. **Cells 2 → 3 · gates 24 → 36 · 59 sections.**
