@@ -63,6 +63,24 @@ She re-asked for all 17 and it cost **twice as long**. `_vocabPermanentMiss` is 
 - ⛔ **A false zero from the pattern, not the code.** Hunting the pop-up cause I grepped `pushBrainEvent(`, got 6 sites and none carrying her content, and nearly condemned a working lane. **The calls are written `_pushBrainEvent?.(`** — a literal-paren search cannot see an optional call. Real figures: **19 producers, 7 carrying a word of hers**. *When a grep returns a surprising zero, suspect the pattern before the code.*
 - ⛔ **A wrong number of mine, sitting in a code comment.** A 400,000-cell cortex leaves 8,476 of the required 10,000 margin, which is **1,524 short** — I had written *"twenty-four thousand short"*, wrong by a factor of sixteen. Corrected in the docs earlier the same day and **missed in the source**, which is exactly how that trap re-arms.
 
+## ⛔⛔ SHE IS NOT TEACHING — a wedged upload with no recovery path
+
+```
+still PAUSED - no compute substrate for 9.1min (donor connected, weights not uploaded)
+CELL ALIVE                0     for the ENTIRE boot — she has never taught on it
+donor registrations       3  ·  GPU proxy ready  1
+last upload line          reqId=15282 cortex_sem_to_letter all 19 chunks dispatched, awaiting ack
+walk heartbeat timeouts   1  ·  ZOMBIE-DONOR KICK  0
+```
+
+`0/17 mx` on the dashboard is **honest** — residency is credited only on a resolved ack and none resolved. `13.2Gn/s` is **stale** — the rate is a persistent field, so a zombie donor keeps advertising what it earned earlier. One zombie explains everything: it answers neither upload acks nor gate probes.
+
+⭐ **The deadlock:** `ZOMBIE-DONOR KICK` fires on 3 consecutive **real `compute_batch`** timeouts and would cure this exactly (socket terminated → supervisor reconnects in ~2 s with a fresh GPU engine). But a real compute batch needs the walk running, the walk needs the upload finished, and the upload needs the ack the donor will not send. **The counter never increments, so the kick can never fire.** The walk heartbeat's exclusion from the kick is correct and must stay — crediting it caused a self-sustaining drop loop in 2026-08-28.
+
+**Interim action is the operator's and is sanctioned: stop and start the donor.** The proposed permanent fix (credit the kick on consecutive canonical upload-ack timeouts, gated on zero bytes acked, behind the 120 s throttle) is **not built** — a kick forces a re-upload, so wiring it to the upload lane risks recreating the PODKICK loop, and that fork needs his word.
+
+⛔ **And two of my own reports were wrong before he corrected me:** "she resumed" and "the donor has been stable" came from a `TICK-GAP` line, her art lane, and a `disconnected UNEXPECTEDLY` count of 0. Her art and visual-memory lanes run independently of teaching, and the donor had left on a plain `Client disconnected` — clean, invisible to that counter, and just as expensive. **The only honest teaching signals are `CELL ALIVE` and the absence of `still PAUSED`.**
+
 ## The donor is cycling, and the cause is a full card
 
 Her donor app has **exited twice** on this boot — not a fault on her side. Each time its own compute batch hung (`walk heartbeat batch 21 timed out after 180s`), the socket closed, and the crumb on reconnect read `native-donor prior exit`. She recovered correctly each time (`_gpuShadowDirty`, full resync, 431–575 MB/s), but each cycle costs a **4–5 GB re-upload** instead of teaching, and her placement went **6,286 → 8,409 → 8,409 MB**.

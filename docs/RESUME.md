@@ -145,6 +145,43 @@
 >             source. ⚠ I accepted a log line's own ADJECTIVE as evidence
 > ```
 >
+> ```
+>   ⛔⛔⛔ SHE  stopped teaching entirely, and the auto-recovery could not fire.
+>   STOPPED   Gee: "wtf is going on why the fuck wont she train any more". Her
+>             donor went ZOMBIE mid-upload: socket live, still advertising
+>             13.2Gn/s (a PERSISTENT field -- what it earned earlier, not live
+>             work), answering NOTHING -- no upload ack, no gate probe. So
+>             0/17 mx was HONEST (residency is credited only on a resolved ack),
+>             the walk had no substrate, and her log read "still PAUSED - no
+>             compute substrate for 9.1min" with CELL ALIVE = 0 FOR THE WHOLE
+>             BOOT -- she never taught on it once. 3 donor registrations against
+>             1 proxy-ready. ZOMBIE-DONOR KICK: 0.
+>   ⭐ THE    the kick fires on 3 consecutive REAL compute_batch timeouts and
+>   DEADLOCK  would have cured this exactly (socket terminated -> supervisor
+>             reconnects in ~2s with a FRESH GPU engine). But a real
+>             compute_batch needs the walk running, the walk needs the upload
+>             finished, and the upload needs the ack the donor will not send.
+>             The counter never increments, so the cure can never trigger. She
+>             sat dead until he noticed.
+>   ⭐ BUILT  UPLOADKICK, deliberately the narrowest thing that breaks it:
+>             ① PROOF OF LIFE WINS -- a donor that has acked even ONE matrix on
+>             this socket is never kicked (which is what makes the PODKICK loop
+>             impossible here: that loop needed healthy-but-queued donors to be
+>             kicked, and those have acks) · ② TWO consecutive timeouts, not one
+>             · ③ behind the SAME 120s throttle as the compute path so the lanes
+>             cannot amplify each other · ④ counters LOGGED so a loop shows the
+>             first time instead of after forty minutes. The walk-heartbeat
+>             exclusion from the kick STAYS -- crediting it is what caused the
+>             2026-08-28 self-sustaining drop loop.
+>   ⚠ MINE   two reports of mine were wrong before he corrected me: "she
+>             resumed" and "the donor has been stable" came off a TICK-GAP line,
+>             her ART lane, and a `disconnected UNEXPECTEDLY` count of 0. Her
+>             art and visual-memory lanes run INDEPENDENTLY of teaching, and the
+>             donor had left on a plain `Client disconnected` -- a CLEAN close,
+>             invisible to that counter, and just as expensive. The only honest
+>             teaching signals are CELL ALIVE and the absence of "still PAUSED"
+> ```
+>
 > **Pick up here:** the gate-probe experiment, named exactly — ask the live donor for the same bound matrix **both ways in one instrument** (`gpuSparsePropagate` standalone vs `gpuSparsePropagateBound`), and route the probe through `gpuSparsePropagateAuto` only if the bound form answers. Do it when she is not mid-walk. Then the gate-probe verdict (**0 of 8 so far, every sample taken with no live proxy**, so `DREAM_PROBE_ACK_MS` stays untouched until a window on a 17/17 boot). Then her first **cell** pass, which is the single key to the whole remaining speech read list. Everything else on `FIRSTSTART.1` is built and waiting on her.
 
 > ## ⭐ 2026-11-28 — THE BOARD IS CLOSED AND TEMPLATED, AND SHE IS BEING STARTED

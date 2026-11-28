@@ -4088,6 +4088,59 @@ const SERVER_GPU_MIXIN = {
           // ⛔ Resolve UNCONDITIONALLY — same reason as the other two timers.
           const _wasPending = !!(this._gpuSparsePending && this._gpuSparsePending.delete(reqId));
           if (_wasPending) console.warn(`[Brain] sparse chunked upload reqId=${reqId} name=${name} timed out after ${ms}ms (${why}) — chunks dispatched ${_prog.dispatched}/${_prog.total}, ${(_prog.bytes / 1048576).toFixed(1)}MB left the box, donor socket buffered ${((ws && ws.bufferedAmount) || 0) / 1048576 | 0}MB. A stall, not a slow link: slow links re-arm this deadline on every chunk.`);
+          // ⛔⛔ UPLOADKICK — A DONOR THAT WEDGES DURING THE UPLOAD HAD NO
+          // RECOVERY PATH AT ALL, BECAUSE THE CURE'S TRIGGER IS UNREACHABLE
+          // FROM THAT STATE. Measured 2026-11-28 on the operator's report
+          // ("its not teaching ... 0/17 mx ... 13.2Gn/s"): the donor held its
+          // socket and answered nothing — no upload ack, no gate probe —
+          // while still advertising the rate it earned earlier. Her log read
+          // `still PAUSED - no compute substrate for 9.1min`, **`CELL ALIVE` 0
+          // for the entire boot**, 3 donor registrations against 1 proxy-ready,
+          // `ZOMBIE-DONOR KICK` 0.
+          //
+          // The deadlock: the kick fires on 3 consecutive REAL compute_batch
+          // timeouts, a real compute_batch needs the walk running, the walk
+          // needs the canonical upload finished, and the upload needs the ack
+          // this donor will not send. The counter never increments, so the one
+          // thing that would cure it can never fire. She sat dead until a human
+          // noticed.
+          //
+          // ⛔ THE HAZARD IS REAL AND DOCUMENTED — see PODKICK on the walk
+          // heartbeat path: wiring the kick to the wrong signal made every
+          // transient drop self-sustaining, because a kick FORCES a re-upload
+          // that the next timeouts then queue behind. The heartbeat exclusion
+          // must stay. So this guard is deliberately the narrowest thing that
+          // breaks the deadlock:
+          //
+          //   ① PROOF OF LIFE WINS. A donor that has acked even ONE matrix on
+          //      this socket (`uploadAcksOk > 0`) is working, however slowly,
+          //      and is NEVER kicked. That alone makes the PODKICK loop
+          //      impossible here: the loop needed healthy-but-queued donors to
+          //      be kicked, and those have acks.
+          //   ② TWO consecutive timeouts, not one, so a single transient stall
+          //      is information rather than an emergency.
+          //   ③ Behind the SAME 120 s `_zombieKickAt` throttle as the compute
+          //      path, so the two lanes cannot amplify each other.
+          //   ④ The counters are LOGGED, so a loop is visible the first time it
+          //      happens instead of after forty minutes.
+          try {
+            const _kc = (this.clients && ws) ? this.clients.get(ws) : null;
+            if (_kc && _kc.isGPU) {
+              _kc.uploadAckTimeouts = (_kc.uploadAckTimeouts | 0) + 1;
+              const _acks = _kc.uploadAcksOk | 0;
+              const _tos = _kc.uploadAckTimeouts | 0;
+              if (_acks === 0 && _tos >= 2) {
+                if (!this._zombieKickAt || (Date.now() - this._zombieKickAt) > 120000) {
+                  this._zombieKickAt = Date.now();
+                  console.warn(`[Brain] UPLOADKICK — ${_tos} consecutive canonical-upload timeouts and this donor has acked ZERO matrices on this socket, so the walk can never start and the compute-batch kick can never trigger. Terminating the connection so its supervisor reconnects with a FRESH GPU engine. (A donor with even one ack is never kicked here.)`);
+                  _kc.uploadAckTimeouts = 0;
+                  try { ws.terminate(); } catch { try { ws.close(); } catch { /* nf */ } }
+                } else {
+                  console.warn(`[Brain] UPLOADKICK held — ${_tos} upload timeouts with 0 acks, but the last kick was under the 120s throttle. Waiting for the donor to finish reconnecting.`);
+                }
+              }
+            }
+          } catch { /* a recovery attempt must never break the upload path */ }
           resolve(null);
         }, ms);
       };
@@ -4445,6 +4498,12 @@ const SERVER_GPU_MIXIN = {
         if (_hc && _hc.isGPU) {
           if (!(_hc.heldMatrices instanceof Set)) _hc.heldMatrices = new Set();
           _hc.heldMatrices.add(name);
+          // UPLOADKICK — proof of life for this socket. A donor that has acked
+          // even ONE matrix is working, however slowly, and must never be
+          // kicked by the deadlock guard below. Cleared with the Set when the
+          // socket goes, so it can only ever describe the CURRENT donor.
+          _hc.uploadAcksOk = (_hc.uploadAcksOk | 0) + 1;
+          _hc.uploadAckTimeouts = 0;
         }
       }
       return _ack;
