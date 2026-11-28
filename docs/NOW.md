@@ -65,7 +65,13 @@ total pin time 624,134 ms = 624 s   (~109 s is the weights restore → ~515 s te
 
 Her `ela/kindergarten` cell has run **~75 min** with section passes **held at 153 for seven passes**; stalls went **38 → 43 → 49**.
 
-⭐ All carry a **fresh `+0ms`** stage age — named at the instant they happen. ⚠ **Read the tag precisely: `-done` marks the point AFTER `_teachFillTheGap` returned**, so the blocker is whatever runs next in the kindergarten sentence lane, *not* the fill-the-gap work. Calling it "the fill-the-gap stall" would be the stale-tag mistake in a new costume. She recovers every time and `still PAUSED` is **0** — cost, not a wedge — but a 49 s pin means dashboard, chat and `/health` are dead for 49 s, which is the class that read as a crash earlier tonight.
+⛔⛔ **CORRECTED by a later window — the freshness claim is dead and the pins are accelerating.** Window 4 jumped **59 → 76 stalls at once**, and the tags split: **5 fresh `+0ms`, 1 `gate:probe-gpu-done(+81ms)`, and ELEVEN sharing an identical frozen `_teachFillTheGap-done(+5501ms)`.** Eleven stalls on one stamp is the **stale-tag signature** — the lane stopped re-stamping, so for most of that window the tag names where the stamp was set, not where the block is. **The attribution degrades exactly when the pin rate rises**, which is the worst moment to lose it, and it is the same defect class as the `cell:phase-gap` frozen seq that cost hours earlier tonight.
+
+```
+window 4   8,049 · 9,998 · 5,566 · 5,317 · 7,951 · 23,292 · 6,154 · 8,488 · 6,351
+           14,013 · 11,939 · 12,926 · 5,864 · 7,863 · 11,490 · 12,781 · 22,215 ms   ≈180 s
+pin time   919.6 s of a 5,919 s cell = 15.5%   (was 624 s)
+``` ⚠ **Read the tag precisely: `-done` marks the point AFTER `_teachFillTheGap` returned**, so the blocker is whatever runs next in the kindergarten sentence lane, *not* the fill-the-gap work. Calling it "the fill-the-gap stall" would be the stale-tag mistake in a new costume. She recovers every time and `still PAUSED` is **0** — cost, not a wedge — but a 49 s pin means dashboard, chat and `/health` are dead for 49 s, which is the class that read as a crash earlier tonight.
 
 ⚠ **What would settle which call blocks:** a `_tstage` mark inside the lane that runs right after `_teachFillTheGap` returns — the same change that turned a 919 s opaque `_teachSentenceList` into a `sent N/5138` readout. Not made, no code changed.
 
