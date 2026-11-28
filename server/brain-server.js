@@ -9981,9 +9981,28 @@ class ServerBrain {
     if (!cortex) return null;
     const sections = [];
     const push = (name, matrix) => {
-      if (!matrix || typeof matrix.rows !== 'number' || !matrix.values) return;
+      // ⛔⛔ THE WARNING BELOW WAS UNREACHABLE FOR THE ONE CAUSE IT WAS WRITTEN
+      // FOR, AND THAT SILENCE HID A PATHWAY GOING UNSAVED.
+      //
+      // This guard used to read `if (!matrix || typeof matrix.rows !== 'number'
+      // || !matrix.values) return;` — so a matrix whose CPU CSR had been FREED
+      // returned here, silently, one line above the branch that exists to
+      // announce exactly that. The `!matrix.values` test in the branch below
+      // was dead code.
+      //
+      // Measured 2026-11-28 on the running brain: `cortex_motor_to_sem`
+      // (536.6 MB) is the only projection over the CPU-CSR pressure gate, so it
+      // is freed after its first upload — and her log read `16 sections queued`
+      // on restore and `Binary weights saved 16 sections` on save, with **no
+      // skip line anywhere**, because this return fired first. The pathway was
+      // dropped from every checkpoint without one word about it.
+      //
+      // ⭐ The rule: a guard that returns before its own diagnostic is a guard
+      // with no diagnostic. Order the cheap structural test and the reportable
+      // condition so the reportable one can still reach its report.
+      if (!matrix || typeof matrix.rows !== 'number') return;
       if (!matrix.values || !matrix.colIdx || !matrix.rowPtr) {
-        console.warn(`[Brain] Binary weights skip ${name} — CPU arrays freed (GPU-bound at biological scale; GPU readback not yet wired)`);
+        console.warn(`[Brain] Binary weights skip ${name} — CPU arrays freed (GPU-bound at biological scale; GPU readback not yet wired). ⛔ THIS SECTION IS NOT BEING PERSISTED: whatever it learned since the last complete save is lost on the next restart, and it cannot be re-uploaded to a donor that reconnects. Keep its CPU CSR resident (PROBE_CRITICAL_CPU_CSR / DREAM_CSR_FREE_MIN_MB) if this matters.`);
         return;
       }
       sections.push({ name, rows: matrix.rows, cols: matrix.cols, nnz: matrix.nnz, rowPtr: matrix.rowPtr, colIdx: matrix.colIdx, values: matrix.values });

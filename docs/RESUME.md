@@ -52,7 +52,46 @@
 >             thousand" — fixed in the docs that morning, missed in the source
 > ```
 >
-> **Pick up here:** read the donor after the press — **17/17 matrices** and a `compute_batch` round-trip in the **hundreds of milliseconds**, not hundreds of seconds. Then watch for her first **cell** pass, which is the single key to the whole remaining speech read list. Everything else on `FIRSTSTART.1` is built and waiting on her.
+> ```
+>   ⭐⭐ FOUND  one pathway was NEVER BEING SAVED, and the dashboard's "16/17 mx"
+>   AND FIXED  is the same bug. Gee live: "says idle 16/17 mx in/out stuck at
+>             .2/3.669G" then "doner dropped". cortex_motor_to_sem is the ONLY
+>             projection over the CPU-CSR pressure gate (536.6 MB vs 512 MB; 32
+>             other matrices log "keeping ... resident"), so it is the only one
+>             freed after its first upload. That cost BOTH things the never-free
+>             list protects: her save SKIPS a matrix with no CPU arrays, so the
+>             log reads "16 sections queued" / "saved 16 sections" against 17
+>             live matrices -- that pathway discarded at every restart -- and a
+>             donor resync had nothing to send: "16/17 matrices uploaded
+>             (PARTIAL)", reproduced on 2 of 2 resyncs.
+>   ⛔ WHY    THE WARNING COULD NEVER FIRE. _collectBinarySections guarded with
+>   UNSEEN    `if (!matrix || typeof matrix.rows !== 'number' || !matrix.values)
+>             return;` -- one line ABOVE the branch written to announce a freed
+>             matrix, whose own !matrix.values test was therefore dead code. I
+>             nearly read the missing log line as evidence nothing was skipped.
+>             A guard that returns before its own diagnostic has no diagnostic.
+>   ⭐ PRICED re-priced BEFORE widening the never-free list, because its own note
+>             records a 14 GB GC stall from widening at "~2 GB per projection":
+>             this entry is 0.54 GB, external memory 5,494 -> ~6,031 MB = 43 % of
+>             the stall point (~7.97 GB margin), 0.48 % of 112.7 GB free RAM
+>   🔴 DONOR  her donor app EXITED TWICE on its own (batch hung 180 s, socket
+>   CYCLING   closed, crumb reads "native-donor prior exit"). She recovered
+>             correctly each time but each cycle costs a 4-5 GB re-upload instead
+>             of teaching. The card is FULL: donor 8,409 + voice 2,409 + engine
+>             ~544 + desktop ~4,000 = 15,352 of 16,376, ~1,024 free, against a
+>             derived 6,162 look floor. ⛔ The floor is RIGHT and must not be
+>             lowered -- a render that does not fit stalls the CUDA allocator and
+>             the DONOR's next allocation stalls behind it, which is how its
+>             150 s watchdog drops the socket. Levers: fewer desktop GPU tenants,
+>             or a second card. Never the floor
+>   ⭐ CLEAR  the "16 words with NO DEFINITION IN ANY SOURCE" is NOT a defect --
+>             they are harvested out of her own story material (7,171 extra words
+>             beyond the grade list), read as invented surnames, are in no
+>             tracked content file, and she wrote them to a LIFETIME no-entry
+>             list and began the cell. Bounded cost, correct handling
+> ```
+>
+> **Pick up here:** her next boot should log **17 sections** saved and **17/17** after a resync — that is what closes the save fix. Then the gate-probe verdict (**0 of 8 so far, every sample taken with no live proxy**, so `DREAM_PROBE_ACK_MS` stays untouched until a window on a 17/17 boot). Then her first **cell** pass, which is the single key to the whole remaining speech read list. Everything else on `FIRSTSTART.1` is built and waiting on her.
 
 > ## ⭐ 2026-11-28 — THE BOARD IS CLOSED AND TEMPLATED, AND SHE IS BEING STARTED
 >

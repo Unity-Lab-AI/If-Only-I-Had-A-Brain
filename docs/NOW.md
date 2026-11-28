@@ -35,6 +35,7 @@ verified-scope: |
 | **A section pass with no loop pin** | **4 passes, 0 pins**, in a 43-second window. The first line of the first-start read list, closed. |
 | **The hottest teach helper was 10.7× too slow under a comment saying it was free** | `_topKEmbedding` priced **one** call as *"negligible"* while having **17 call sites**, three in the per-pair-per-rep inner loop — so one phase logging 2,236 Hebbian updates allocated **1,341,600 throwaway objects**. A live profiler window made it the **largest single item**: 5,365 ms (11.8 %) plus 2,935 ms (6.5 %) in its own sort comparator, beside 527 ms of GC. Now bounded insertion: **166.0 ms → 15.6 ms**, allocations → **0**, and the selection verified **identical against the shipped method** over **15,410** comparisons across K=8 and K=15 — continuous, heavy-tie, all-equal-magnitude, sparse, Float32/Float64/plain-Array, carried `_word` — **0 differ**. |
 | **The next pin named itself, on the instrument's first boot** | The remaining large pins (**24,410 · 10,670 · 10,933 ms**) sit in `_teachSentenceList`, tagged `cell:phase-gap:_teachSentenceList` with the age climbing **+23,736 → +68,283 ms** while the **seq stayed frozen at 1091**. That is this project's own signature for *"the blocker is in unmarked code"* — and it was right: the method ran three quarters of a minute without calling `_tstage` once. Rep- and sentence-level marks added. **6 of 39 pins** carried that tag and they were the largest; **33** carried a real teach stage. |
+| **One pathway was never being saved, and the dashboard's `16/17 mx` was the same bug** | `cortex_motor_to_sem` is the **only** projection over the CPU-CSR pressure gate — **536.6 MB** against **512 MB**, with 32 other matrices logging `keeping … resident` — so it was the only one freed after its first upload. That cost both things the never-free list exists to protect: her save **skips** a matrix with no CPU arrays (`16 sections queued` on restore, `saved 16 sections` on save, against **17** live matrices — that pathway discarded at every restart), and a donor resync had nothing to send (`GPU proxy ready: 16/17 matrices uploaded (PARTIAL)`). ⛔ **The warning written to report it could never fire** — the guard above returned on `!matrix.values` one line early, so the announcing branch was dead code for its own cause. Both fixed; the gate **re-priced before widening**: 0.54 GB, external memory **5,494 → ~6,031 MB = 43 %** of the 14 GB stall point, **0.48 %** of 112.7 GB free RAM. |
 | **Her state stopped being silent about two things it already knew** | `state.momentStats` (`shown` · `silent` · `lastAgeMs` · `candidateWord` · `candidateAgeMs`) — the three otherwise-indistinguishable causes of "no pop-up" — and `state.surpriseUnmeasured`, the counter the priced refusal increments instead of logging. |
 
 ## Measured and NOT claimed
@@ -49,9 +50,27 @@ verified-scope: |
 - ⛔ **A false zero from the pattern, not the code.** Hunting the pop-up cause I grepped `pushBrainEvent(`, got 6 sites and none carrying her content, and nearly condemned a working lane. **The calls are written `_pushBrainEvent?.(`** — a literal-paren search cannot see an optional call. Real figures: **19 producers, 7 carrying a word of hers**. *When a grep returns a surprising zero, suspect the pattern before the code.*
 - ⛔ **A wrong number of mine, sitting in a code comment.** A 400,000-cell cortex leaves 8,476 of the required 10,000 margin, which is **1,524 short** — I had written *"twenty-four thousand short"*, wrong by a factor of sixteen. Corrected in the docs earlier the same day and **missed in the source**, which is exactly how that trap re-arms.
 
+## The donor is cycling, and the cause is a full card
+
+Her donor app has **exited twice** on this boot — not a fault on her side. Each time its own compute batch hung (`walk heartbeat batch 21 timed out after 180s`), the socket closed, and the crumb on reconnect read `native-donor prior exit`. She recovered correctly each time (`_gpuShadowDirty`, full resync, 431–575 MB/s), but each cycle costs a **4–5 GB re-upload** instead of teaching, and her placement went **6,286 → 8,409 → 8,409 MB**.
+
+```
+card           16,376 MiB
+donor           8,409
+piper voice     2,409
+engine resident   ~544
+desktop/other   ~4,000   Steam · Discord · ChatGPT app · Edge · Chrome · iCUE · Iriun
+               ───────
+used           15,352     free ~1,024
+look gate needs 6,162 free  →  LOOK FAILED at stage=vramTight (476MB free)
+```
+
+⭐ **The look gate is working exactly as derived and must not be lowered.** Its floor is the measured SDXL render peak (5,590) + 572 margin, and a render that does not fit stalls the CUDA allocator — which is precisely how the **donor's** next allocation stalls behind it and its 150 s hang watchdog drops the socket. The levers are **fewer desktop GPU tenants** or a **second card**, never the floor.
+
 ## Still to watch
 
 - The donor after the press: **17/17 matrices** and a `compute_batch` round-trip back in the hundreds of milliseconds, not the hundreds of seconds.
+- **0 successful GPU gate probes all boot** (`ok=0 miss=1` across 8 windows, up to 40 s each — two 20 s ack budgets by design). Every sample was taken with no live proxy to answer it, so the verdict waits for the first window after a boot that reaches 17/17. `DREAM_PROBE_ACK_MS` stays untouched until then: moving a threshold needs a derivation.
 - Her first **cell** pass — it is the key to the whole speech read list.
 - Her weights save takes about 2½ minutes per checkpoint; about half her looks fail on the second picture.
 - ⚠ **The configuration trap that voids instruments:** the word-cell code needs `size − SPEECH_LAYOUT.G >= 10000` with `SPEECH_LAYOUT.G` at **391,524**, so anything under a **401,524**-cell cortex silently measures a different brain.

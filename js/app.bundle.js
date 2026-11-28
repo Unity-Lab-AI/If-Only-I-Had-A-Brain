@@ -15795,7 +15795,40 @@ var CLUSTER_HEBBIAN_MIXIN = {
               // time. Its CPU CSR must NEVER free: checkpoints serialize it
               // (brain-weights.bin section 'cortex.synapses'), the final-rep
               // shadow trains it, and emission's intra propagate reads it.
-              "intraSynapses"
+              "intraSynapses",
+              // ⛔⛔ MOTOR_TO_SEM — added 2026-11-28 ON MEASURED EVIDENCE, and it
+              // is the SAME argument the intra matrix above won, for the same
+              // two reasons. It was the ONLY projection over the pressure gate
+              // (536.6 MB = 268.1 values + 268.1 colIdx + 0.4 rowPtr, against a
+              // 512 MB gate), so it was the only one being freed — and freeing
+              // it cost both things this list exists to protect:
+              //
+              //   ① IT STOPPED BEING SAVED. `_collectBinarySections` skips a
+              //      matrix with no CPU arrays, so her log read `16 sections
+              //      queued` on restore and `saved 16 sections` on save while
+              //      17 matrices were live. Whatever motor→meaning learned was
+              //      discarded at every restart. ⚠ And the warning written to
+              //      report that could not fire: the guard above it returned on
+              //      `!matrix.values` one line early (fixed in the same commit).
+              //   ② IT COULD NOT BE RE-UPLOADED. When the donor app exited
+              //      mid-walk and she resynced, this matrix had nothing to send:
+              //      `GPU proxy ready: 16/17 matrices uploaded (PARTIAL —
+              //      falling back to CPU for failed matrices)`. That is the
+              //      `16/17 mx` the dashboard has been showing. The sibling
+              //      branch's own log line promises "donor churn stays
+              //      lossless" — true for the 16 it keeps, false for this one.
+              //
+              // ⭐ RE-PRICED BEFORE WIDENING THE LIST, because the note below
+              // records that widening it once re-triggered a 14 GB external-
+              // memory GC stall. That note's figure is "~2 GB per extra
+              // projection"; THIS projection is 0.54 GB, and it is one entry,
+              // not a reopening of the class. Measured on the live boot:
+              // external memory sat at 5,494 MB, so this takes it to ~6,031 MB
+              // — 43 % of the 14 GB stall point, leaving ~7.97 GB of margin.
+              // Against free host RAM of 112.7 GB it is 0.48 %. The gate was
+              // trading half a percent of RAM for an unsaved pathway and a
+              // permanently CPU-bound matrix after any donor drop.
+              "motor_to_sem"
               // Reverted: widening the whitelist added ~2 GB CPU CSR
               // back per extra projection and re-triggered the 14 GB
               // external-memory V8 GC stall that T24.a fixed. READ
