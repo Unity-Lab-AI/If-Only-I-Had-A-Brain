@@ -182,6 +182,34 @@
 >             teaching signals are CELL ALIVE and the absence of "still PAUSED"
 > ```
 >
+> ```
+>   ⭐⭐ LIVE   the teach fix confirmed on HER OWN PROFILER, in production. A
+>   PROOF     window finally landed inside _teachAssociationPairs on the fixed
+>             build. BEFORE, same lane: 5,365ms (11.8%) _topKEmbedding + 2,935ms
+>             (6.5%) in its own sort comparator = 8,300ms, with 527ms GC beside
+>             it. AFTER: 1,922ms (4.2%), and NO comparator entry at all --
+>             because there is no comparator any more. 8,300 -> 1,922ms, a 4.3x
+>             reduction in a live teach window (34.1% / 45.2% idle, so genuinely
+>             inside teaching, unlike the 85.2%-idle window that proved nothing)
+>   ⚠ MINE    and my extrapolation OVER-PROMISED: I predicted ~779ms from the
+>             per-call ratio and the real figure is 1,922ms -- off by ~2.5x. The
+>             per-call speedup (10.7x at K=15, 14.8x at K=8) was measured and
+>             real; projecting a WINDOW TOTAL from a per-call ratio was not. The
+>             in-window number is the headline. Same lesson as the comment that
+>             started it, one level up
+>   ⛔⛔ RETRACTED  the gate probe is NOT broken: ok=1/9/14 with miss=0 on three
+>             windows -- 24 successful GPU probes, 0 misses, avg 1.1-2.9s. I had
+>             convicted the probe path ("bypassed dispatcher, standalone form
+>             into a bound upload") on 9 windows I called CLEAN because the proxy
+>             read 17/17 FULL with no disconnect between. A ZOMBIE DONOR REPORTS
+>             17/17 AND ANSWERS NOTHING -- the same lie that made 13.2Gn/s look
+>             healthy -- so those samples were taken against a donor answering
+>             neither probes nor acks. A plausible mechanism fitted to bad data.
+>             ⭐ The proxy's self-report is NOT proof of life; only an ANSWER is.
+>             The only thing that stopped it becoming a code change was the prior
+>             conviction in that comment making me demand a measurement first
+> ```
+>
 > **Pick up here:** the gate-probe experiment, named exactly — ask the live donor for the same bound matrix **both ways in one instrument** (`gpuSparsePropagate` standalone vs `gpuSparsePropagateBound`), and route the probe through `gpuSparsePropagateAuto` only if the bound form answers. Do it when she is not mid-walk. Then the gate-probe verdict (**0 of 8 so far, every sample taken with no live proxy**, so `DREAM_PROBE_ACK_MS` stays untouched until a window on a 17/17 boot). Then her first **cell** pass, which is the single key to the whole remaining speech read list. Everything else on `FIRSTSTART.1` is built and waiting on her.
 
 > ## ⭐ 2026-11-28 — THE BOARD IS CLOSED AND TEMPLATED, AND SHE IS BEING STARTED

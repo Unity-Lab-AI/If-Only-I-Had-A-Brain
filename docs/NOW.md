@@ -51,6 +51,29 @@ both     lifetime no-entry list 16
 
 She re-asked for all 17 and it cost **twice as long**. `_vocabPermanentMiss` is read within a boot but **was never saved**, while its log line said *"lifetime"* and the comment beside it said *"for the rest of this boot"*. It is the **GATEVOCAB defect one field above it in the same save block** — a receipt kept in memory only is re-earned at every restart. Now persisted and merged on restore, with the 5,000 bound kept because this set is residue, not her vocabulary. ⚠ **I accepted a log line's own adjective as evidence**; one repeat measurement broke it.
 
+## Two verdicts corrected by live measurement
+
+**① The teach fix is confirmed on her own profiler — and my extrapolation over-promised.**
+
+```
+BEFORE (same lane)   5365ms (11.8%) _topKEmbedding
+                     2935ms ( 6.5%) its sort comparator      = 8300ms (+527ms GC)
+AFTER  (this boot)   1922ms ( 4.2%) _topKEmbedding
+                     no comparator entry at all — there is no comparator any more
+```
+
+**8,300 ms → 1,922 ms in a live teach window (4.3×)**, windows genuinely inside teaching (34.1 % / 45.2 % idle vs the 85.2 % idle window that proved nothing). ⚠ I predicted **~779 ms** from the per-call ratio and got **1,922 ms** — wrong by ~2.5×. The per-call speedup was real; projecting a window total from it was not. **The in-window figure is the headline, not the ratio.**
+
+**② The gate probe is NOT broken. I convicted it on samples that were not clean.**
+
+```
+ok=1  miss=0  avg 1275ms
+ok=9  miss=0  avg 2889ms
+ok=14 miss=0  avg 1103ms      →  24 successful GPU probes, 0 misses
+```
+
+I had called 9 earlier windows clean because the proxy read `17/17 FULL` with no disconnect between them. ⛔ **A zombie donor reports `17/17` and answers nothing** — the same lie that made `13.2Gn/s` look healthy. The "bypassed dispatcher shipping a standalone form into a bound upload" mechanism was a plausible story fitted to contaminated data. ⭐ **The rule: the proxy's own self-report is not proof of life. Only an answer is — a resolved ack or a successful probe.** The only reason this never became a code change is that the prior conviction in that comment made me demand a measurement first.
+
 ## Measured and NOT claimed
 
 - **The pop-ups showed 0 lines in 150 s in a real browser**, with the notification layer **present** and `mindMoment` published but **17.7 minutes stale** (`{"line":"Sad","about":"sad","kind":"feeling"}`). The page showing nothing is correct behaviour on a stale moment.
