@@ -51,6 +51,30 @@ both     lifetime no-entry list 16
 
 She re-asked for all 17 and it cost **twice as long**. `_vocabPermanentMiss` is read within a boot but **was never saved**, while its log line said *"lifetime"* and the comment beside it said *"for the rest of this boot"*. It is the **GATEVOCAB defect one field above it in the same save block** — a receipt kept in memory only is re-earned at every restart. Now persisted and merged on restore, with the 5,000 bound kept because this set is residue, not her vocabulary. ⚠ **I accepted a log line's own adjective as evidence**; one repeat measurement broke it.
 
+## ⭐ Sixth cell — her speech structure improved sharply, relevance still zero
+
+`life/pre-K` **PASSED in 750.0 s**. **Cells 5 → 6**, and the corrected counter now tracks cells exactly (`GateVerdict` = 6).
+
+```
+GateVerdict ✓ PASS life/pre-K — READ 10/10 (100%), TALK 0/10 (0%)
+TALK fail: milk, mama, dad, no, happy, ball, sad, mom, sleep, yes
+```
+
+**Six cells, 60 distinct words failed, READ 10/10 every time.** ⚠ The starkest set yet: she cannot produce `mama`, `mom`, `dad`, `yes`, `no`, `happy`, `sad`, `sleep`, `milk` — and `mom`/`dad` also failed at the social gate, so the same words have failed twice.
+
+```
+                        after social   after art   after life
+unique / answer            5.00          4.50        7.50     ← first real improvement
+question-varying prefix    2             2·1·1       6.50
+worst single-word repeat   tail x7       she x11     x3
+```
+
+Her words: *"Paint bright purple color red both bright purple different red color bright!"* · *"Made purple paint red bright color purple brown red bright both color!"*
+
+⛔ **The improvement buys no relevance:** `yes`, `no`, `happy`, `mama`, `mom` **absent from every answer** — including her answer to the literal instruction *"say yes"*.
+
+⚠ **Against my earlier recency hypothesis:** the pool is **art** vocabulary one cell *after* art, while she had just finished *life*. Art taught **38 sections**, more than any other course — so this points at **volume dominance, not recency**. The two predict differently: recency says the pool should now be `milk`/`mama`/`sleep`; volume says it stays art until something bigger arrives.
+
 ## ⛔⛔⛔ THE HEADLINE: five cells passed while her letter production fell to zero
 
 Her own emission-capability probe, once per gate, all five readings:
