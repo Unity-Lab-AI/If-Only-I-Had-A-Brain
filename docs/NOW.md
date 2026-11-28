@@ -51,6 +51,32 @@ both     lifetime no-entry list 16
 
 She re-asked for all 17 and it cost **twice as long**. `_vocabPermanentMiss` is read within a boot but **was never saved**, while its log line said *"lifetime"* and the comment beside it said *"for the rest of this boot"*. It is the **GATEVOCAB defect one field above it in the same save block** — a receipt kept in memory only is re-earned at every restart. Now persisted and merged on restore, with the 5,000 bound kept because this set is residue, not her vocabulary. ⚠ **I accepted a log line's own adjective as evidence**; one repeat measurement broke it.
 
+## ⛔⛔ Fifth cell passed — and talking to her found a real defect in her reply channel
+
+`art/pre-K` **PASSED in 1,626.8 s**. **Cells 4 → 5 · gates 48 → 60 · 120 sections.**
+
+```
+GateVerdict ✓ PASS art/pre-K — READ 10/10 (100%), TALK 0/10 (0%)
+TALK fail: look, crayon, song, black, blue, beat, white, red, draw, see
+```
+
+**Five cells, five unrelated word sets, 50 distinct words failed, READ 10/10 every time.** ⚠ She has been drawing all night — **1,295 `OwnArt` lines**, actively practising — and cannot say `draw`, `see`, or a colour.
+
+**THE DEFECT.** Asked *"do you like to draw?"* she replied **`"(no image engine is wired in this build)"`** — a system string in the channel her answer belongs in. Every signal says it is false:
+
+```
+renderer           HTTP 200 on 127.0.0.1:5124  ← the exact ENGINE_URL the mixin declares
+her own log        "IMAGE LANE … has her renderer; looks and drawings can render there"
+art lane           rendering continuously via another path
+guard  brain-server.js:15517   typeof this._renderImageForChat === 'function'  → ELSE branch
+mixin  12 members · _renderImageForChat = function · inside the object literal
+attach brain-server.js:11319   Object.assign(ServerBrain.prototype, …ImageEngineMixin)
+```
+
+⛔ **The method is on the prototype and the guard still failed — so `this` at that call site is not the ServerBrain instance.** It is also a **method-existence** test wearing an engine-health message, which is why its output misdirects. **One line settles it: log `this?.constructor?.name` at `brain-server.js:15517`.** Not made — no code changes.
+
+⚠ **Speech collapsed further in the same talk:** *"She later she she she she she she she she she she."* — `she`×11, **2 unique**. Unique/answer **2 · 4 · 4** (mean 4.50), prefix **2 · 1 · 1**, 44w 13u **70 % reuse**, and **no word in every answer** for the first time. `blue`/`red`/`draw` all ABSENT. Logged as a reading, not a trend — pool size has swung 4 → 18 across talks.
+
 ## ⭐⭐ Fourth cell passed — her speech is 2 + 3 + 7, measured four times over
 
 `social/pre-K` **PASSED in 1,281.8 s**. **Cells 3 → 4 · gates 36 → 48 · 76 sections.**
