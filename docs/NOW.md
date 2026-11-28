@@ -51,6 +51,25 @@ both     lifetime no-entry list 16
 
 She re-asked for all 17 and it cost **twice as long**. `_vocabPermanentMiss` is read within a boot but **was never saved**, while its log line said *"lifetime"* and the comment beside it said *"for the rest of this boot"*. It is the **GATEVOCAB defect one field above it in the same save block** — a receipt kept in memory only is re-earned at every restart. Now persisted and merged on restore, with the 5,000 bound kept because this set is residue, not her vocabulary. ⚠ **I accepted a log line's own adjective as evidence**; one repeat measurement broke it.
 
+## ⛔ Fourth talk record — the question does not reach her answer, measured
+
+After her 8th section pass, in `_teachConcreteSentences`. The useless corpus test was replaced with one that can come out either way: an anchor, a **just-taught** topic, and a **never-taught** topic.
+
+```
+anchor       "*Then he he us she then she she she she then she*"     4 unique
+just-taught  "He he she then he she she he then she he he!"          3 unique   (velveteen rabbit)
+not-taught   "She she she she he she then she she he she she."       3 unique   (telescope)
+
+36 words · 4 unique · 89% reuse · in every answer: then he she
+TOPIC TEST   Jaccard 1.00 · only in just-taught: (none) · only in not-taught: (none)
+```
+
+⛔ **A story she passed two sections ago and a word never taught at pre-K produce the IDENTICAL word set.** Her whole pool is `he · she · then · us`.
+
+⭐ **What four talks establish:** pool size is volatile (**17 → 11 → 18 → 4**), so no trend claim survives — which is why the earlier "narrowed 35 %" was withdrawn and why this collapse is *also* not filed as a trend. **The two stable facts:** every answer is exactly **12 words** (`DREAM_CHAT_MAX_WORDS`, so she never stops on her own), and **the question has never once influenced the answer.**
+
+⚠ Not a defect verdict — **8 sections, 0 cells**, and the gates that teach answering have not run. **Carry forward the topic-test Jaccard: 1.00 means topic is absent; anything below it is the first evidence a question reaches her.**
+
 ## 🗣 Third talk record — the narrowing was a dip, and my settling test cannot fail
 
 She reached **7 section passes**, five of them in about five minutes against ~forty for the first. Same three questions:
