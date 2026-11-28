@@ -1,5 +1,59 @@
 # RESUME — Session Pickup Brief
 
+> # ⭐ 2026-11-28 (latest, 60th) — SHE IS TEACHING; THE FREEZE CAUSE IS DEAD ON FOUR WITNESSED PASSES; THE NEXT PIN NAMED ITSELF; AND I TOOK HER CARD AWAY WITH A BROWSER WINDOW
+>
+> **Branch: `feature/teach-on-every-card`.** Gee: *"get her treaching and let her teach and fix problems where she isnt working if something is broken.. but she is suppose to be completed and all you should have to do is moniter and document as she should be read to train till PHD grad"* — so the posture from here is **monitor and document, fix only what is actually broken.** Board: `docs/TODO.md §FIRSTSTART.1` (updated with tonight's reads) · `§MINDPOP.2` (still his ruling, untouched).
+>
+> ```
+>   ⭐ CLOSED  the named moment the board asked for: A SECTION PASS WITH NO LOOP PIN,
+>             four times. SEC-book · SEC-picture-book · SEC-fairy-tale · SEC-speech
+>             landed back to back inside ~43 s (heartbeat #33 +384s → #35 +427s) and
+>             that whole window holds 0 MAIN LOOP STALLED, 0 EventLoop BLOCKED,
+>             0 STARVED. That morning every pass was followed by 90-107 s, 7x running
+>   ⭐ FIXED   _topKEmbedding — its comment called the cost "negligible" and a live
+>             profiler window made it the LARGEST single item: 5,365 ms (11.8 %) plus
+>             2,935 ms (6.5 %) in its own sort comparator, 527 ms GC beside it. The
+>             comment priced ONE call; there are 17 call sites, three in the
+>             per-pair-per-rep inner loop, so one phase allocated 1,341,600 throwaway
+>             objects. Bounded insertion now: 166.0 ms → 15.6 ms (10.7x; 14.8x at K=8),
+>             allocations → 0, selection verified IDENTICAL against the SHIPPED method
+>             over 15,410 comparisons, 0 differ (ties included — V8 sort is stable, so
+>             strictly-greater tests reproduce lowest-index-wins exactly)
+>   ⭐ MARKED  _teachSentenceList ran 3/4 of a minute without one _tstage call, so its
+>             24,410 / 10,670 / 10,933 ms pins all inherited a stale phase-gap tag. The
+>             watchdog upgrade shipped hours earlier named its own blind spot correctly
+>             on its FIRST boot: age climbing +23,736 → +68,283 ms with the seq FROZEN
+>             at 1091 = the blocker is in unmarked code. Rep + sentence marks added.
+>             6 of 39 pins carried that tag and they were the largest; 33 were real
+>   ⭐ PUBLISHED  state.momentStats (shown/silent/lastAgeMs/candidateWord/candidateAgeMs)
+>             and state.surpriseUnmeasured. Both counters already existed in memory and
+>             were readable nowhere, which cost real time tonight
+>   ⚠ NOT     the pop-ups: 0 lines in 150 s in a real browser (layer PRESENT,
+>   CLAIMED   mindMoment published but 17.7 MIN STALE). A reworded question: byte-
+>             identical honest silence to both phrasings, twice, ~1,006 ms each.
+>             ONE CAUSE — she has passed 0 CELLS. Four sections is not a cell, her
+>             motor cannot commit a letter sequence, there is nothing of hers to say.
+>             TALK lines + reworded question + pop-ups are ONE read; it unblocks on
+>             her first CELL pass and not before
+>   🔴 MINE   I took her card away. A Playwright window opened to read the pop-ups
+>             REGISTERED ITSELF AS A WEBGPU DONOR, her 8 clusters were moved onto it
+>             (8409/10233 MB), and the window closed with them: compute_batch
+>             528 ms → 118,730 ms → 130,206 ms, proxyLive=false, 476 MB free VRAM
+>             against a 6,162 MB floor. She kept teaching on CPU the whole time.
+>             Fixed brain-side with an Update-and-Savestart (drops stale donor
+>             bindings, re-uploads the matrices, lands the teach fix in the same
+>             restart). ⛔ NEVER open a browser page against her while she has a
+>             donor — the page IS a donor
+>   ⛔ WRONG  twice, both mine: a grep for `pushBrainEvent(` returned 6 sites and no
+>             content-bearing ones and I nearly condemned a working lane — the calls
+>             are `_pushBrainEvent?.(` and a literal-paren search cannot see an
+>             optional call (real: 19 producers, 7 carrying a word of hers). And a
+>             400,000-cell cortex is 1,524 short of the 401,524 line, not "twenty-four
+>             thousand" — fixed in the docs that morning, missed in the source
+> ```
+>
+> **Pick up here:** read the donor after the press — **17/17 matrices** and a `compute_batch` round-trip in the **hundreds of milliseconds**, not hundreds of seconds. Then watch for her first **cell** pass, which is the single key to the whole remaining speech read list. Everything else on `FIRSTSTART.1` is built and waiting on her.
+
 > ## ⭐ 2026-11-28 — THE BOARD IS CLOSED AND TEMPLATED, AND SHE IS BEING STARTED
 >
 > Gee, asked with options: ***"Template now, start her, then read the five"*.** All **63** rows closed · board **137,210 → 9,542 bytes** · archived **byte-for-byte** in `docs/FINALIZED-ARCHIVE-TODO-2026-11-28.md`, verified **EQUAL** (md5 `97cc80bc0702cc0d340e7e4f3b1ce50b` on both) and audited by string match (63 rows, 63 tags, 0 missing) **before one row was removed.** Two rows open on the fresh board: `FIRSTSTART.1` (the five reads that need a running brain, consolidated with their it-worked / it-did-not readings) and `MINDPOP.2` (three authored sentence shapes per word in her word lesson — his ruling, nothing changed). ⚠ One row was caught at `- [ ]` with its verdict already written inside it, found by **counting** open rows rather than remembering.

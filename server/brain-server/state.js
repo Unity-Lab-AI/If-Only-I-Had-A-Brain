@@ -1657,6 +1657,37 @@ const SERVER_STATE_MIXIN = {
       // she composes nothing there is no pop-up, which is the honest silence she
       // already gives everywhere else she speaks.
       mindMoment: this._mindMoment || null,
+      // ⭐ WHY THERE IS NO POP-UP — the one number that separates "she composed
+      // nothing" from "the lane is broken", and it was MISSING when it was
+      // needed. Measured 2026-11-28: a real browser showed 0 pop-ups in 150 s
+      // with the notification layer present and `mindMoment` published but
+      // 17.7 minutes stale, and from outside the process those three facts
+      // cannot be told apart from a dead lane. Answering it took reading the
+      // producers in source. `shown` / `silent` answers it in one read:
+      // silence climbing means she is composing nothing (correct for a brain
+      // that has passed no cells — motor unstable), both flat means no
+      // candidate ever arrives, and shown climbing means the lane works and
+      // the page is at fault. `candidateAgeMs` is how long since any event
+      // carried a word of hers at all, which is the third distinct cause.
+      //
+      // ⚠ INSTRUMENT ONLY — published counters already kept in memory.
+      momentStats: {
+        shown: (this._momentStats && this._momentStats.shown) | 0,
+        silent: (this._momentStats && this._momentStats.silent) | 0,
+        lastAt: this._lastMomentAt || null,
+        lastAgeMs: this._lastMomentAt ? (Date.now() - this._lastMomentAt) : null,
+        candidateWord: (this._momentCandidate && this._momentCandidate.word) || null,
+        candidateAgeMs: this._momentCandidateAt ? (Date.now() - this._momentCandidateAt) : null,
+      },
+      // ⭐ HOW OFTEN THE EPISODE WRITE WENT AHEAD WITHOUT A SALIENCE TERM.
+      // The priced refusal means the synchronous transition-surprise call is
+      // never made from the episode path, and the counter below is the only
+      // trace it leaves — noted as owed on 2026-11-28 when "0 refusals" was
+      // being watched for as though it were a failure, while the fix had made
+      // that line unreachable by construction. Unmeasured is a real state of
+      // her memory, not an error: it is what her whole walk history already
+      // encoded. From outside the process it was invisible.
+      surpriseUnmeasured: this._surpriseUnmeasured | 0,
       // Current training-subject snapshot for the dashboard "Current
       // Training" card. Null fields when no cell is active. Sourced
       // from the curriculum's per-cell + per-subject counters so the

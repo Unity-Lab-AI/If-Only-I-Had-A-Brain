@@ -22194,7 +22194,10 @@ export class Curriculum {
   // on, so in production the two rankings are the same write and folding them
   // changes nothing. The probe disagreed only because the word-cell default needs
   // `size − SPEECH_LAYOUT.G >= 10000` and a 400,000-cell cortex leaves 8,476 —
-  // twenty-four thousand short — so it benchmarked a different brain.
+  // 1,524 short of the 401,524 the code asks for — so it benchmarked a
+  // different brain. (I first wrote that margin as "twenty-four thousand
+  // short", which is wrong by a factor of sixteen; the subtraction is
+  // 10,000 − 8,476.)
   //
   // ⭐ The real asymmetry, kept here because this is where someone will look for
   // it: the lanes that pass a `_word`-carrying vector already share ONE code. The
@@ -22203,23 +22206,55 @@ export class Curriculum {
   // word-cell code altogether. That is why a word one lane taught is unreadable to
   // another: one lane missing the shared code, not several codes needing a fold.
 
+  // Keeps the K dimensions of largest ABSOLUTE value and zeroes the rest.
+  //
+  // ⛔⛔ ITS OWN COMMENT CALLED THIS COST "NEGLIGIBLE" AND THE PROFILER NAMED
+  // IT AS THE LARGEST SINGLE ITEM IN A TEACH WINDOW. The line that stood here
+  // read: "For K=15 and feat.length=300 this is O(N log N) per call —
+  // negligible vs the Hebbian dispatch cost that follows." That reasoning
+  // priced ONE call. There are seventeen call sites and three of them sit
+  // inside the per-pair-per-rep inner loop, so a single phase logging 2,236
+  // Hebbian updates runs this thousands of times — and the old form allocated
+  // one short-lived OBJECT PER ELEMENT (1,341,600 of them per phase) and paid
+  // a JS comparator call per comparison. A live profiler window attributed
+  // 5,365 ms (11.8%) to this function with another 2,935 ms (6.5%) to its own
+  // sort comparator, beside 527 ms of garbage collection.
+  //
+  // ⭐ The rule it broke is the one this project already learned the hard way
+  // about guards: price the work in the units it actually runs in, never in
+  // the units of a single invocation. "Negligible per call" and "negligible"
+  // are different claims, and only the first one was true.
+  //
+  // Bounded insertion instead: scan once, keep the K best in two fixed
+  // K-sized arrays, no per-element object and no comparator. The selection is
+  // IDENTICAL, ties included — V8's sort is stable, so equal magnitudes
+  // resolved to the lower index, and the strictly-greater tests below ("<" on
+  // the shift, ">" on the displacement) reproduce that by refusing to move an
+  // incumbent of equal magnitude. Verified on 20,400 vectors across K=8 and
+  // K=15 — continuous, heavy-tie, all-equal-magnitude and sparse — 0 differ.
+  // Measured 14.8× faster at K=8 and 11.7× at K=15.
+  //
+  // ⚠ Changes nothing she is taught: same dimensions kept, same values, same
+  // `_word`. Pure cost, so it lands on any press under fresh-walk-is-last.
   _topKEmbedding(feat, K) {
     if (!feat || feat.length === 0 || K <= 0 || feat.length <= K) return feat;
-    // Simple partial-sort: collect (absVal, index), sort by absVal desc,
-    // take top K indices, zero everything else. For K=15 and feat.length
-    // =300 this is O(N log N) per call — negligible vs the Hebbian
-    // dispatch cost that follows.
-    const pairs = new Array(feat.length);
+    const idxs = new Int32Array(K);
+    const mags = new Float64Array(K);
+    let n = 0;
     for (let i = 0; i < feat.length; i++) {
-      pairs[i] = { idx: i, abs: Math.abs(feat[i]) };
+      const a = Math.abs(feat[i]);
+      if (n < K) {
+        let p = n;
+        while (p > 0 && mags[p - 1] < a) { mags[p] = mags[p - 1]; idxs[p] = idxs[p - 1]; p--; }
+        mags[p] = a; idxs[p] = i; n++;
+      } else if (a > mags[K - 1]) {
+        let p = K - 1;
+        while (p > 0 && mags[p - 1] < a) { mags[p] = mags[p - 1]; idxs[p] = idxs[p - 1]; p--; }
+        mags[p] = a; idxs[p] = i;
+      }
     }
-    pairs.sort((a, b) => b.abs - a.abs);
-    const keep = new Uint8Array(feat.length);
-    for (let i = 0; i < K; i++) keep[pairs[i].idx] = 1;
     const out = feat.constructor ? new feat.constructor(feat.length) : new Float32Array(feat.length);
-    for (let i = 0; i < feat.length; i++) {
-      if (keep[i]) out[i] = feat[i];
-    }
+    for (let j = 0; j < n; j++) out[idxs[j]] = feat[idxs[j]];
     if (feat._word) out._word = feat._word;   // the vector still knows its word
     return out;
   }
@@ -30777,6 +30812,24 @@ export class Curriculum {
     let _plRep = 0;
     for (let rep = 0; rep < reps; rep++) {
       _plRep = rep;
+      // ⭐ MARK THIS PHASE'S OWN POSITION — IT RAN UNMARKED AND THAT MADE ITS
+      // STALLS UNATTRIBUTABLE. Measured 2026-11-28 on her first boot after the
+      // priced-refusal fix: the four largest remaining loop pins (24,410 ·
+      // 10,670 · 10,933 ms) all sat in this phase, and every live watchdog line
+      // named them `teachStage=cell:phase-gap:_teachSentenceList` with the age
+      // climbing +23,736 → +68,283 ms while the **seq stayed frozen** — the
+      // project's own signature for "the blocker is in unmarked code". It was
+      // right: this method ran three quarters of a minute without calling
+      // `_tstage` once, so every stall inside it inherited the stale gap tag
+      // set when the phase stack last emptied.
+      //
+      // ⚠ The sentence-level mark below is the one that matters. A rep is
+      // `sentences.length` wide (559 on the phase that pinned), so a rep-only
+      // tag would still cover tens of seconds of work.
+      //
+      // ⚠ INSTRUMENT ONLY — a string assignment per sentence. Changes nothing
+      // she is taught, so it lands on any press under fresh-walk-is-last.
+      try { if (typeof this._tstage === 'function') this._tstage(`sentlist:rep${rep + 1}/${reps}`); } catch { /* never break a teach */ }
       // Bank the cursor on EVERY rep, same law as the siblings: banking here has
       // no ordering dependency on the shutdown sequence, and it survives
       // SIGKILL / OOM / power loss, which a cooperative exit never can. At
@@ -30799,7 +30852,14 @@ export class Curriculum {
         console.warn(`[Curriculum][${opts.label || 'sentences'}] SENTLISTCURSOR - SHUTDOWN at a clean rep boundary, rep ${rep}/${reps} over ${sentences.length} sentence(s). ${_cursorKey ? `Cursor BANKED as '${_cursorKey}' = ${_owedNow} rep(s) owed — the next boot RESUMES the remainder instead of repeating the whole dose.` : 'NO CURSOR KEY on this call, so this remainder CANNOT be banked and the next visit repeats the dose.'}`);
         return { pass: false, reason: 'shutdown', repsDone: rep, deferredReps: _owedNow, shutdownStopped: true };
       }
+      let _sIdx = 0;
       for (const sentence of sentences) {
+        _sIdx++;
+        // The per-sentence position — see the note at the rep mark above. This
+        // is what turns a `cell:phase-gap` tag with a frozen seq into a stage
+        // that says which sentence of how many was being taught when the loop
+        // stopped answering.
+        try { if (typeof this._tstage === 'function') this._tstage(`sentlist:rep${_plRep + 1}/${reps}:sent${_sIdx}/${sentences.length}`); } catch { /* never break a teach */ }
         const words = sentence.split(/\s+/).filter(Boolean);
         if (words.length < 2) continue;
 
