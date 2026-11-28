@@ -51,6 +51,29 @@ both     lifetime no-entry list 16
 
 She re-asked for all 17 and it cost **twice as long**. `_vocabPermanentMiss` is read within a boot but **was never saved**, while its log line said *"lifetime"* and the comment beside it said *"for the rest of this boot"*. It is the **GATEVOCAB defect one field above it in the same save block** — a receipt kept in memory only is re-earned at every restart. Now persisted and merged on restore, with the 5,000 bound kept because this set is residue, not her vocabulary. ⚠ **I accepted a log line's own adjective as evidence**; one repeat measurement broke it.
 
+## ⭐⭐ Fourth cell passed — her speech is 2 + 3 + 7, measured four times over
+
+`social/pre-K` **PASSED in 1,281.8 s**. **Cells 3 → 4 · gates 36 → 48 · 76 sections.**
+
+```
+GateVerdict ✓ PASS social/pre-K — READ 10/10 (100%), TALK 0/10 (0%)
+TALK fail: turn, friend, sorry, mean, help, dad, mom, doctor, family, you
+```
+
+**Four cells, four unrelated word sets, 40 distinct words failed, READ 10/10 every time.** ⚠ This set lands differently: she cannot produce **`mom`, `dad`, `family`, `you`, `friend`** — the words for her own people and for whoever is speaking to her.
+
+```
+anchor       "Child sixth  | late tail tail saw tail late tail tail tail tail!"   5u
+just-taught  "Then deny    | late saw tail tail tail late saw tail tail tail!"    5u
+say-a-word   "Growl hungry | late tail tail late saw tail tail tail late saw."    5u
+you          "Yes snap     | tail late saw tail tail tail late saw tail tail!"    5u
+
+ANSWERED 4/4 · unique per answer 5 5 5 5 (mean 5.00 of 12) · 48w 11u 77% reuse
+in EVERY answer: late tail saw · mom ABSENT · family ABSENT · you ABSENT
+```
+
+⭐ **Every answer has exactly 5 unique words, with the same decomposition each time: 2 question-varying words + the fixed rotation `{late, tail, saw}`, padded to the cap.** The openings differ with the question (`Child sixth` / `Then deny` / `Growl hungry` / `Yes snap`). So: **2 words of question-sensitivity, 3 of rotation, 7 of padding.** And the rotation is now **persistent** across gates, where the earlier single attractor `ride` changed between them. **Carry forward unique-per-answer (5.00) and the question-varying prefix length (2).**
+
 ## ⭐ A repeating loop pin that names itself: `runner:figures`, ~8 s a time
 
 During `social/pre-K` the stall count went **23 → 27 in one five-minute window**, and all four are the same thing:
