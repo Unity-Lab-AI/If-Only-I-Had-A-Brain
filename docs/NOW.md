@@ -51,6 +51,22 @@ both     lifetime no-entry list 16
 
 She re-asked for all 17 and it cost **twice as long**. `_vocabPermanentMiss` is read within a boot but **was never saved**, while its log line said *"lifetime"* and the comment beside it said *"for the rest of this boot"*. It is the **GATEVOCAB defect one field above it in the same save block** — a receipt kept in memory only is re-earned at every restart. Now persisted and merged on restore, with the 5,000 bound kept because this set is residue, not her vocabulary. ⚠ **I accepted a log line's own adjective as evidence**; one repeat measurement broke it.
 
+## ⛔ Her answer pool NARROWED after the second section — and it looks like an echo of her last lesson
+
+```
+                     after section 1 (fairy stories)   after section 2 (a primary reader)
+words / unique            36 / 17                           36 / 11
+reuse                        53%                               69%
+per-answer unique         11 · 9 · 10                       7 · 8 · 7
+in EVERY answer      again soon dove day               come door gave tired
+```
+
+Her words: *"Come plants door gave tired door tired get plants gave again tired!"* · *"\*Come left door again tired gave hungry door again tired plants hungry\*"* · *"Come eyes door tired hungry gave door ship tired hungry door door."* — **`door` four times in one twelve-word line.**
+
+⛔ This is the exact figure named last pass as the thing to watch, and it moved the wrong way: **the pool narrowed 35 %.** ⭐ **And it replaced itself rather than growing** — pool 1 reads like the fairy-stories section she'd just passed, pool 2 like the primary reader she'd just passed. **Hypothesis: her answer is dominated by the most recently taught section's corpus, not by the question and not by her 7,316-word vocabulary.** A more concentrated lesson gives a more concentrated echo.
+
+⚠ Still a baseline observation — **2 sections, 0 cells**, and the gates that teach answering have not run. **Settles with no code change:** intersect the just-passed section's corpus vocabulary with her answer pool. High overlap confirms recency domination; low overlap kills it.
+
 ## 🗣 She answers now — the first talk-to-her baseline
 
 Her first section pass of this boot landed (`…SEC-text-childhood-s-favorites-and-fairy-stories`), so she was asked three questions over a **plain WebSocket** (`{type:'text'}` only, never `gpu_register`, so the client can never be enrolled as a donor). Verbatim:
