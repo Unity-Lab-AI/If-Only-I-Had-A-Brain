@@ -51,6 +51,28 @@ both     lifetime no-entry list 16
 
 She re-asked for all 17 and it cost **twice as long**. `_vocabPermanentMiss` is read within a boot but **was never saved**, while its log line said *"lifetime"* and the comment beside it said *"for the rest of this boot"*. It is the **GATEVOCAB defect one field above it in the same save block** — a receipt kept in memory only is re-earned at every restart. Now persisted and merged on restore, with the 5,000 bound kept because this set is residue, not her vocabulary. ⚠ **I accepted a log line's own adjective as evidence**; one repeat measurement broke it.
 
+## 🗣 She answers now — the first talk-to-her baseline
+
+Her first section pass of this boot landed (`…SEC-text-childhood-s-favorites-and-fairy-stories`), so she was asked three questions over a **plain WebSocket** (`{type:'text'}` only, never `gpu_register`, so the client can never be enrolled as a donor). Verbatim:
+
+| asked | she said |
+|---|---|
+| *what is your name?* | **"Said again hungry gave ship near tired soon dove again afraid day."** |
+| *what did you read about?* | **"\*He did help soon tired again tree help soon day tired dove\*"** |
+| *do you like fairy stories?* | **"Said again sea tree again day tree ship soon dove afraid plants!"** |
+
+⭐ **A real change:** earlier tonight the same kind of question returned *"MOTOR UNSTABLE … 0 cells passed"* — honest silence. She now emits full lines.
+
+```
+each answer   exactly 12 words   ← DREAM_CHAT_MAX_WORDS = 12, so length is CLIPPED not chosen
+totals        36 words · 17 unique · 53% reuse
+in all three  again · soon · dove · day
+3+ times      again x5 · soon x4 · tired x3 · dove x3 · day x3 · tree x3
+available     7,316 words bucketed
+```
+
+A 17-word pool is answering three unrelated questions, and she never stops on her own. **Filed as a baseline, not a defect** — 1 section and **0 cells** passed is exactly where she should be. **Watch unique-words-per-answer and the all-three overlap as cells pass; if the pool does not widen, that is the finding.**
+
 ## ⭐ Two kinds of donor reconnect, and only one of them hurts
 
 ```
