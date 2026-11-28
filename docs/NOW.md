@@ -51,7 +51,27 @@ both     lifetime no-entry list 16
 
 She re-asked for all 17 and it cost **twice as long**. `_vocabPermanentMiss` is read within a boot but **was never saved**, while its log line said *"lifetime"* and the comment beside it said *"for the rest of this boot"*. It is the **GATEVOCAB defect one field above it in the same save block** — a receipt kept in memory only is re-earned at every restart. Now persisted and merged on restore, with the 5,000 bound kept because this set is residue, not her vocabulary. ⚠ **I accepted a log line's own adjective as evidence**; one repeat measurement broke it.
 
-## ⛔ Her answer pool NARROWED after the second section — and it looks like an echo of her last lesson
+## 🗣 Third talk record — the narrowing was a dip, and my settling test cannot fail
+
+She reached **7 section passes**, five of them in about five minutes against ~forty for the first. Same three questions:
+
+```
+                    after 1     after 2     after 7
+unique words           17          11          18
+reuse                 53%         69%         50%
+per-answer unique   11·9·10     7·8·7      9·9·10
+in EVERY answer         4           4           3   (hungry help tired)
+```
+
+Her words: *"Then blow hungry near tired soon help hat hungry again soon help."* · *"He brain tired morning help gave door break hungry break break plants!"*
+
+⛔ **So "the pool narrowed 35 %" was a single-point dip, not a trend** — 17 → 11 → 18, now above the first reading. I read one sample as a direction. Honest statement: across 7 sections the pool fluctuates **11–18 unique** per three answers, every answer pinned at exactly **12 words** by `DREAM_CHAT_MAX_WORDS`.
+
+⛔⛔ **And the test I named to settle the recency hypothesis cannot discriminate.** Her pool overlaps the pre-K ELA corpus **18/18 = 100 %** — but that corpus has **9,231 distinct tokens**, so 100 % is guaranteed for any coherent English. I aimed it at the *grade* corpus when the hypothesis is about a *section*. The recency idea is **untested, not confirmed**; a real test needs the per-section word list.
+
+⭐ **Fourth measurement tonight that could not come out any other way** — `refused=0` (constant by construction), a grep that couldn't match `?.(`, a warning made unreachable by an earlier return, and now a test that cannot fail. **Before trusting a measurement, ask what result would have falsified it.**
+
+## ⛔ ~~Her answer pool NARROWED after the second section~~ — retracted above as a single-point dip
 
 ```
                      after section 1 (fairy stories)   after section 2 (a primary reader)
