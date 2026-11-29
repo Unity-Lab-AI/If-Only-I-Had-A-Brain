@@ -31,7 +31,12 @@
 >             stepAwait → step → _propagateCrossRegions ON THE CPU (82-90 %, GC 0-2 %).
 >             8 guards in cluster.js engage only at size > 2,000,000; her cortex is
 >             1,328,482, so all 8 are off. Same class CLAUDE.md records for surprise.
->             Fixable (price in nnz, not neurons) — NOT fixed, awaiting Gee's word
+>             Fixable (price in nnz, not neurons). Gee: "yeah lets wait till the gate
+>             passes and saves then fix it" + "dont forget to do all of that". ORDER:
+>             gate verdict → 17-section save → talk to her (+ a picture ask) → ONE
+>             nnz-priced chokepoint for all ~12 size>2M sites → docs (TODO, NOW,
+>             RESUME, THRESHOLD-DERIVATION, .claude/CLAUDE.md) → push → Savestart →
+>             profile a gate: _propagateCrossRegions ~0 %, BLOCKED < 2 s
 >   READ NEXT readiness: matchesCue beyond a/e · LETTER→MOTOR DIAG first 8 = a→a b→b c→c
 >             (if not, her identity is not carved and the probe was not the whole story)
 >             · a fill-the-gap stall tagged fillgap:<n>w · a picture, never "this build"
