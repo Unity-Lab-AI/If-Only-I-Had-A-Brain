@@ -7315,10 +7315,17 @@ export const K_MIXIN = {
           }
           const out = await this._probePropagate('letter_to_motor', letterInput);
           if (!out || out.length === 0) { results.push(`${letter}→∅`); continue; }
-          const readoutSize = Math.min(invSize, 26);
+          // ⛔ Read in the teach's geometry: one block per INVENTORY symbol
+          // (`region / inventorySize()`), never `region / 26`. Her inventory is
+          // 40 symbols, so 26 blocks were each 1.54 symbols wide and this read
+          // `b→a c→b d→c` off a correctly carved identity. Non-letter blocks
+          // are excluded from the argmax — the cue asks for a letter.
+          const readoutSize = invSize;
+          const _inv = inventorySnapshot();
           const mGroup = Math.max(1, Math.floor(out.length / readoutSize));
           const motorReadout = new Float64Array(readoutSize);
           for (let d = 0; d < readoutSize; d++) {
+            if (!/^[a-z]$/.test(_inv[d] || '')) { motorReadout[d] = -Infinity; continue; }
             let sum = 0;
             for (let n = 0; n < mGroup; n++) {
               const idx = d * mGroup + n;

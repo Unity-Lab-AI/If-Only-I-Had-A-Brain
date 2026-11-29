@@ -3518,10 +3518,14 @@ export class NeuronCluster {
     if (this._gpuProxyReady && this._gpuProxy && typeof this._gpuProxy.letterSurprise === 'function') {
       try {
         const region = this.regions.letter;
-        const groupSize = Math.max(1, Math.floor((region.end - region.start) / 26));
         const ranges = [];
         for (const ch of letters) {
           const oneHot = encodeLetter(ch);
+          // ⛔ One block per INVENTORY symbol (`region / oneHot.length`), the
+          // geometry letter naming carves — never `region / 26`. With a
+          // 40-symbol inventory a `/26` block sits 1.54 symbols wide and
+          // drives cells that are not the letter's own.
+          const groupSize = Math.max(1, Math.floor((region.end - region.start) / Math.max(1, oneHot.length)));
           const r = [];
           for (let d = 0; d < oneHot.length; d++) {
             if (oneHot[d] <= 0) continue;

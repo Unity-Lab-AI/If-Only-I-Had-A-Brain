@@ -7847,16 +7847,28 @@ export class Curriculum {
             && letterToMotor.values && letterToMotor.colIdx && letterToMotor.rowPtr) {
           const letterSize = letterRegion.end - letterRegion.start;
           const motorSize = motorRegion.end - motorRegion.start;
+          // ⛔⛔ THE TEACH'S GEOMETRY, NOT THE ALPHABET'S. Letter naming carves
+          // each symbol into a block of `region / inventorySize()` at the
+          // symbol's INVENTORY position (`encodeLetter`). Her inventory is 40
+          // symbols — a–z, 0–9, space, `.`, `,`, `'` — so this probe used to
+          // inject and read blocks of `region / 26`, 1.54× too wide, and its
+          // high buckets landed on her DIGIT and PUNCTUATION cells: `z` read the
+          // `,`/`'` cells, `t` and `u` read digits. Six gates of `a→z b→t c→u`
+          // were reported as her letters collapsing to zero when her
+          // letter→motor identity was carved correctly the whole time (the
+          // diagnostic beside the teach decoded `b→a c→b d→c` — the same
+          // squeeze, one step milder).
           const ALPHABET = 'abcdefghijklmnopqrstuvwxyz';
-          const lGSize = Math.max(1, Math.floor(letterSize / ALPHABET.length));
-          const mGSize = Math.max(1, Math.floor(motorSize / ALPHABET.length));
-          // Build letter activation pattern matching teach geometry —
-          // tile letter one-hot across letterSize bins.
+          const cueHot = encodeLetter(cue);
+          const inv = inventorySnapshot();
+          const symN = Math.max(1, cueHot.length);
+          const lGSize = Math.max(1, Math.floor(letterSize / symN));
+          const mGSize = Math.max(1, Math.floor(motorSize / symN));
           const letterPat = new Float64Array(letterSize);
-          const cueIdx = cue.charCodeAt(0) - 97;
-          if (cueIdx >= 0 && cueIdx < 26) {
+          for (let d = 0; d < cueHot.length; d++) {
+            if (cueHot[d] <= 0) continue;
             for (let n = 0; n < lGSize; n++) {
-              const idx = cueIdx * lGSize + n;
+              const idx = d * lGSize + n;
               if (idx < letterSize) letterPat[idx] = 1.0;
             }
           }
@@ -7867,9 +7879,12 @@ export class Curriculum {
             motorOutput = await this._probePropagate('letter_to_motor', letterPat);
           } catch { motorOutput = null; }
           if (motorOutput && motorOutput.length > 0) {
-            // Group-mean per letter bucket → argmax → decode.
+            // Group-mean per symbol block, in the teach's geometry → argmax
+            // over the LETTER positions of her inventory only (a cue asks for a
+            // letter, so a digit or punctuation block is never an answer).
             let bestIdx = -1, bestVal = -Infinity;
-            for (let d = 0; d < ALPHABET.length; d++) {
+            for (let d = 0; d < inv.length && d < symN; d++) {
+              if (ALPHABET.indexOf(inv[d]) < 0) continue;
               let sum = 0;
               for (let n = 0; n < mGSize; n++) {
                 const idx = d * mGSize + n;
@@ -7879,7 +7894,7 @@ export class Curriculum {
               if (mean > bestVal) { bestVal = mean; bestIdx = d; }
             }
             if (bestIdx >= 0) {
-              emitted = ALPHABET[bestIdx];
+              emitted = inv[bestIdx];
             }
           }
         } else {
@@ -16010,12 +16025,23 @@ export class Curriculum {
     const words = (Array.isArray(sentence) ? sentence : String(sentence || '').split(/\s+/))
       .map((w) => String(w || '').toLowerCase().replace(/[^a-z']/g, '')).filter(Boolean);
     if (words.length < 3 || !cluster || typeof cluster.speechReadout !== 'function') return 0;
+    // ⛔ MEASURED 37 ms A GAP, NOT 0.18 ms. On the walk 28,104 gaps took
+    // 1,049.5 s: a teach is priced in her word table, which only grows. The
+    // whole sentence used to run as ONE slab with no yield and no entry stamp,
+    // so a long sentence held the loop for its full length and the stall was
+    // named `_teachFillTheGap-done`, a call that had already returned. Now the
+    // entry is stamped and the loop is handed back between gaps. The state
+    // write and its teach stay adjacent with no await between them, so nothing
+    // can change the state she is taught in. Same teaches, same order.
+    try { if (typeof this._tstage === 'function') this._tstage(`fillgap:${words.length}w`); } catch { /* never break a teach */ }
     const keepU = cluster._speechUnits, keepC = cluster._speechCtx, keepM = cluster._mindFeats;
-    let taught = 0;
+    let taught = 0; let _slice = Date.now();
     for (let i = 0; i < words.length; i++) {
       const rest = words.filter((_, j) => j !== i).join(' ');
-      if (!this._writeSpeechState(rest, [], { unitsOnly: true, noTemplate: true })) continue;
-      if (this._speechTeach(words[i])) taught++;
+      if (this._writeSpeechState(rest, [], { unitsOnly: true, noTemplate: true })) {
+        if (this._speechTeach(words[i])) taught++;
+      }
+      if (Date.now() - _slice > 30) { await _microtask(); _slice = Date.now(); }
     }
     cluster.setSpeechUnits(keepU); cluster._speechCtx = keepC; cluster._mindFeats = keepM;
     return taught;

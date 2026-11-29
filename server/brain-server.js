@@ -15514,8 +15514,13 @@ wss.on('connection', (ws, req) => {
                   const _prompt = result.text;
                   const _ws = ws;
                   const _sendSafe = (o) => { try { if (_ws.readyState === 1) _ws.send(JSON.stringify(o)); } catch { /* client gone */ } };
-                  if (typeof this._renderImageForChat === 'function') {
-                    this._renderImageForChat(_prompt).then((img) => {
+                  // ⛔ `brain.`, never `this.` — this runs inside the socket
+                  // handler's arrow callback, where `this` is not ServerBrain,
+                  // so the old `this._renderImageForChat` test was always false
+                  // and every chat picture request got the wrong-branch string
+                  // below while her renderer was up and answering.
+                  if (typeof brain._renderImageForChat === 'function') {
+                    brain._renderImageForChat(_prompt).then((img) => {
                       if (img) _sendSafe({ type: 'image', url: img.url, prompt: _prompt });
                       else _sendSafe({ type: 'response', text: '(my image engine is not answering right now — no picture this time)', action: 'generate_image' });
                     }).catch(() => _sendSafe({ type: 'response', text: '(my image engine failed on that one — no picture this time)', action: 'generate_image' }));

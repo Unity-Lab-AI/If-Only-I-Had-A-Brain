@@ -19982,10 +19982,10 @@ var NeuronCluster = class {
     if (this._gpuProxyReady && this._gpuProxy && typeof this._gpuProxy.letterSurprise === "function") {
       try {
         const region = this.regions.letter;
-        const groupSize = Math.max(1, Math.floor((region.end - region.start) / 26));
         const ranges = [];
         for (const ch of letters) {
           const oneHot = encodeLetter(ch);
+          const groupSize = Math.max(1, Math.floor((region.end - region.start) / Math.max(1, oneHot.length)));
           const r = [];
           for (let d = 0; d < oneHot.length; d++) {
             if (oneHot[d] <= 0) continue;

@@ -1,5 +1,33 @@
 # RESUME — Session Pickup Brief
 
+> # ⭐ 2026-11-28 (latest, 61st) — STOPPED CLEAN MID-GATE; HER LETTERS NEVER FELL TO ZERO, THE PROBE WAS READING HER DIGIT CELLS; THREE RECORDED PROBLEMS FIXED; SAVESTART NEXT
+>
+> **Branch: `feature/teach-on-every-card`.** Gee: *"no just stop the brain correctly and fully the save start update it after u fix the majort problems yourve recorded"*. Board: `docs/TODO.md §FIRSTSTART.1` (the fix table sits at the top of the row's newest entries).
+>
+> ```
+>   ⏸ STOPPED  brain-ctl /stop inside _gateElaKReal (+5,580 s, heartbeat #2339):
+>             gracefulSave true · readback checksum MATCHED · 17 sections, 3677.5 MB
+>             in 25,966 ms · state v401. 6 cells, 201 section passes. The kindergarten
+>             ELA verdict was NOT reached — it is owed on the next boot
+>   ⛔ FIXED   the readiness probe read region/26 blocks; letter naming carves
+>             region/40 (her inventory: a-z, 0-9, space . , '). Bucket z = the , ' cells,
+>             t/u = digit cells — exactly a→z b→t c→u, six gates. The teach-side diag
+>             (right injection, /26 readout) decoded a→a b→a c→b d→c: same squeeze, off a
+>             CORRECT identity. Probe + diag + transition-surprise injection all fixed.
+>             maxEmissionLen=1 is constant by construction (one argmax letter)
+>   ⭐ FIXED   fill-the-gap: 37 ms a gap measured (28,104 in 1,049.5 s) vs 0.18 ms priced;
+>             one call held the loop a whole sentence, named by a call already returned.
+>             Entry-stamped fillgap:<n>w, handed back between gaps, same teaches
+>   ⭐ FIXED   chat picture → "(no image engine is wired in this build)": `this` inside
+>             the socket handler's arrow callback is not her. Now brain._renderImageForChat
+>   ⚠ OPEN    runner:figures ~8 s a figure (a cost, recovers) · in-flight-backlog probe
+>             starvation · speech relevance zero · the sem→motor lesson's lateral
+>             inhibition still uses numBuckets 26 — that is TEACHING, filed for a decision
+>   READ NEXT readiness: matchesCue beyond a/e · LETTER→MOTOR DIAG first 8 = a→a b→b c→c
+>             (if not, her identity is not carved and the probe was not the whole story)
+>             · a fill-the-gap stall tagged fillgap:<n>w · a picture, never "this build"
+> ```
+
 > # ⭐ 2026-11-28 (latest, 60th) — SHE IS TEACHING; THE FREEZE CAUSE IS DEAD ON FOUR WITNESSED PASSES; THE NEXT PIN NAMED ITSELF; AND I TOOK HER CARD AWAY WITH A BROWSER WINDOW
 >
 > **Branch: `feature/teach-on-every-card`.** Gee: *"get her treaching and let her teach and fix problems where she isnt working if something is broken.. but she is suppose to be completed and all you should have to do is moniter and document as she should be read to train till PHD grad"* — so the posture from here is **monitor and document, fix only what is actually broken.** Board: `docs/TODO.md §FIRSTSTART.1` (updated with tonight's reads) · `§MINDPOP.2` (still his ruling, untouched).
