@@ -23,6 +23,10 @@
 >   ⚠ OPEN    runner:figures ~8 s a figure (a cost, recovers) · in-flight-backlog probe
 >             starvation · speech relevance zero · the sem→motor lesson's lateral
 >             inhibition still uses numBuckets 26 — that is TEACHING, filed for a decision
+>   ✅ LIVE    booted on 40273a77: no-entry set restored — 454 words; pre-cell vocab
+>             22 s (was 76 / 156 s); fill-the-gap max stage fillgap:11w 2.57 s (was a
+>             49.3 s pin). NEW: big pins on stale _teachAssociationPairs-done, age to
+>             +23.6 s inside _teachHebbian — unmarked code, recorded only
 >   READ NEXT readiness: matchesCue beyond a/e · LETTER→MOTOR DIAG first 8 = a→a b→b c→c
 >             (if not, her identity is not carved and the probe was not the whole story)
 >             · a fill-the-gap stall tagged fillgap:<n>w · a picture, never "this build"
