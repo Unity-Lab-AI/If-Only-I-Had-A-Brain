@@ -27,6 +27,11 @@
 >             22 s (was 76 / 156 s); fill-the-gap max stage fillgap:11w 2.57 s (was a
 >             49.3 s pin). NEW: big pins on stale _teachAssociationPairs-done, age to
 >             +23.6 s inside _teachHebbian — unmarked code, recorded only
+>   ⛔ CAUSE   the loop stalls: profiled live, the 5.8-7.3 s gate runs are all
+>             stepAwait → step → _propagateCrossRegions ON THE CPU (82-90 %, GC 0-2 %).
+>             8 guards in cluster.js engage only at size > 2,000,000; her cortex is
+>             1,328,482, so all 8 are off. Same class CLAUDE.md records for surprise.
+>             Fixable (price in nnz, not neurons) — NOT fixed, awaiting Gee's word
 >   READ NEXT readiness: matchesCue beyond a/e · LETTER→MOTOR DIAG first 8 = a→a b→b c→c
 >             (if not, her identity is not carved and the probe was not the whole story)
 >             · a fill-the-gap stall tagged fillgap:<n>w · a picture, never "this build"
